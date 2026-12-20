@@ -1,8 +1,10 @@
-"""Fetch Zomato Google Play reviews for one period into a CSV.
+"""Fetch Google Play reviews for one app (Zomato by default, or Swiggy) and one period into a CSV.
 
 Period: --month MM-YYYY (default last month) or --from DD-MM-YYYY --to DD-MM-YYYY (both days included).
 --compare also saves the period just before (previous month, or a range of equal length) in the same pass.
-Writes data/raw/reviews_<label>.csv. Last line printed is JSON: {"label", "prev_label", "rows", "prev_rows"}.
+--app zomato (default) writes data/raw/reviews_<label>.csv, so every Zomato step is unchanged.
+--app swiggy writes data/raw/swiggy_reviews_<label>.csv.
+Last line printed is JSON: {"app", "label", "prev_label", "rows", "prev_rows"}.
 
 Source: google-play-scraper (MIT, https://github.com/JoMingyu/google-play-scraper).
 Reads the public Play Store listing, no login. Unofficial: returns only the language asked for.
@@ -19,7 +21,7 @@ from google_play_scraper import Sort, reviews
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import periods  # noqa: E402
 
-APP_ID = "com.application.zomato"
+APPS = {"zomato": "com.application.zomato", "swiggy": "in.swiggy.android"}
 OUT_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
 FIELDS = ["review_id", "date", "rating", "review_text", "thumbs_up",
           "app_version", "reply_text", "reply_date"]
@@ -29,13 +31,13 @@ def fmt(dt: datetime | None) -> str:
     return dt.strftime("%d-%m-%Y %H:%M") if dt else ""
 
 
-def fetch(start: datetime, end: datetime, lang: str, country: str) -> list[dict]:
+def fetch(app_id: str, start: datetime, end: datetime, lang: str, country: str) -> list[dict]:
     """All reviews with start <= at < end, newest first."""
     if start > datetime.now():
         raise SystemExit("That period has not started yet.")
     rows, token = [], None
     while True:
-        batch, token = reviews(APP_ID, lang=lang, country=country, sort=Sort.NEWEST,
+        batch, token = reviews(app_id, lang=lang, country=country, sort=Sort.NEWEST,
                                count=200, continuation_token=token)
         if not batch:
             break
@@ -60,9 +62,13 @@ def fetch(start: datetime, end: datetime, lang: str, country: str) -> list[dict]
     return rows
 
 
-def save(label: str, rows: list[dict]) -> Path:
+def csv_name(app: str, label: str) -> str:
+    return f"reviews_{label}.csv" if app == "zomato" else f"{app}_reviews_{label}.csv"
+
+
+def save(app: str, label: str, rows: list[dict]) -> Path:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
-    out = OUT_DIR / f"reviews_{label}.csv"
+    out = OUT_DIR / csv_name(app, label)
     with out.open("w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=FIELDS, extrasaction="ignore")
         w.writeheader()
@@ -73,6 +79,7 @@ def save(label: str, rows: list[dict]) -> Path:
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--app", choices=sorted(APPS), default="zomato")
     p.add_argument("--month", help="MM-YYYY, default last month")
     p.add_argument("--from", dest="date_from", help="DD-MM-YYYY")
     p.add_argument("--to", dest="date_to", help="DD-MM-YYYY, included")
@@ -91,13 +98,13 @@ def main() -> None:
     prev = periods.previous(label) if args.compare else ""
     first = periods.bounds(prev)[0] if prev else start
 
-    rows = fetch(first, end, args.lang, args.country)
+    rows = fetch(APPS[args.app], first, end, args.lang, args.country)
     cur = [r for r in rows if r["at"] >= start]
-    save(label, cur)
-    out = {"label": label, "prev_label": prev, "rows": len(cur), "prev_rows": 0}
+    save(args.app, label, cur)
+    out = {"app": args.app, "label": label, "prev_label": prev, "rows": len(cur), "prev_rows": 0}
     if prev:
         old = [r for r in rows if r["at"] < start]
-        save(prev, old)
+        save(args.app, prev, old)
         out["prev_rows"] = len(old)
     print(json.dumps(out))
 

@@ -14,6 +14,8 @@ The live build for the NextLeap AGB cohort 10 session (December 2026). It automa
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # setup
 .venv/bin/python scripts/fetch_reviews.py --month 11-2026 --compare                  # month + previous month
 .venv/bin/python scripts/fetch_reviews.py --from 01-12-2026 --to 15-12-2026 --compare  # date range + equal range before
+.venv/bin/python scripts/fetch_reviews.py --app swiggy --month 11-2026 --compare     # Swiggy, for the competitor comparison
+.venv/bin/python scripts/compare.py --label 11-2026                                  # Zomato vs Swiggy -> data/compare/<label>/*.json
 .venv/bin/python scripts/build_report_data.py --label 11-2026                        # -> data/report/<label>/*.json
 .venv/bin/python scripts/render_page.py --label 11-2026 [--blobs blobs.json]         # -> index.html (+ db/ docs)
 .venv/bin/python .claude/skills/draft-email/scripts/check_email.py emails/<folder>/email.json            # must pass before saving
@@ -27,7 +29,7 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # setup
 
 One period flows through these folders, each step reading the previous one's output:
 
-1. `data/raw/reviews_<label>.csv`: the fetch, plus the previous period's CSV for comparison.
+1. `data/raw/reviews_<label>.csv`: the fetch, plus the previous period's CSV for comparison. `--app swiggy` (app id `in.swiggy.android`) writes `data/raw/swiggy_reviews_<label>.csv` instead; the Swiggy app also holds Instamart and Dineout reviews, so separate those before comparing food delivery. `scripts/compare.py` reads both CSVs for one label and writes `data/compare/<label>/` (`segments, kpis, complaints, praise`, each `{rows, meta}`): food delivery only (grocery and dining reviews set apart by keyword), the same theme rules as `build_report_data.py` with the two brand words made neutral, Swiggy share minus Zomato share in points with a 95% interval, and a winner only when the gap passes a two-proportion z-test (p < 0.05) with at least 100 reviews per base and 20 theme hits. Every number comes from code; agents only interpret it.
 2. `data/report/<label>/`: the 6 JSON files, then `narrative.json` (written by Claude), `index.html`, `blobs.json` and `db/` (the 8 documents for the dashboard batch).
 3. `data/report/run-log.md`: one row per dashboard, the index of every report and its artifact link.
 4. `emails/<DD-MM-YYYY>-<slug>/`: `email.json` (the source), `email.txt` (written by the checker), `gmail_draft.json`, and `jira.json` for team tickets.

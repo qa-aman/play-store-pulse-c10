@@ -30,17 +30,18 @@
   ".claude/skills/draft-email/scripts/save_draft.py": "aab6b8bdae04df32",
   ".claude/skills/play-store-pulse/SKILL.md": "6ae699a5c08f3728",
   ".claude/skills/play-store-pulse/assets/dashboard.html": "20cd26a3b35c54cb",
-  "CLAUDE.md": "f5febd60d38bb705",
+  "CLAUDE.md": "7528f671cc4b80e6",
   "config/calendar.json": "e33058c5bd129393",
   "config/email.example.json": "c64b341e35d8f15a",
   "scripts/arch_check.py": "8d985835f3aa8360",
   "scripts/audit_report.py": "840c9807916d6e96",
   "scripts/build_report_data.py": "2a06e9a3d494175c",
   "scripts/comment_jira.py": "cb03220b7bfc3a34",
+  "scripts/compare.py": "403888f7af701bdc",
   "scripts/create_jira.py": "73ac3e7ea2ff598a",
-  "scripts/fetch_reviews.py": "376483488a9d9028",
+  "scripts/fetch_reviews.py": "c97943127a0f5d81",
   "scripts/periods.py": "d645e653c9183a6c",
   "scripts/render_page.py": "6b3aa9bcf5a20fa2"
  },
- "synced": "20-12-2026 12:28"
+ "synced": "20-12-2026 14:52"
 }

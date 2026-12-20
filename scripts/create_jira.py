@@ -3,15 +3,25 @@
 Usage: create_jira.py <path/to/jira.json> --project KAN
 jira.json: {"summary", "description" (Jira wiki markup), "issuetype", "labels"}
 Reads ATLASSIAN_EMAIL, ATLASSIAN_API_TOKEN, ATLASSIAN_SITE from .env. Refuses if the file already has a key.
+User review text goes inside {quote} blocks; its wiki markup is escaped so it renders as plain text.
 """
 import argparse
 import base64
 import json
+import re
 import sys
 import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+QUOTE = re.compile(r"\{quote\}(.*?)\{quote\}", re.S | re.I)
+MARKUP = re.compile(r"([{}\[\]|!*_^~])")
+
+
+def escape_quotes(desc: str) -> str:
+    if len(re.findall(r"\{quote\}", desc, re.I)) % 2:
+        sys.exit("Refused: unpaired {quote} tag in the description.")
+    return QUOTE.sub(lambda m: "{quote}" + MARKUP.sub(r"\\\1", m.group(1).replace("\\", "")) + "{quote}", desc)
 
 
 def env() -> dict:
@@ -37,7 +47,7 @@ def main() -> None:
     site = "https://" + e["ATLASSIAN_SITE"].removeprefix("https://").rstrip("/")
     auth = base64.b64encode(f"{e['ATLASSIAN_EMAIL']}:{e['ATLASSIAN_API_TOKEN']}".encode()).decode()
     body = {"fields": {"project": {"key": args.project}, "summary": t["summary"],
-                       "description": t["description"], "issuetype": {"name": t.get("issuetype", "Task")},
+                       "description": escape_quotes(t["description"]), "issuetype": {"name": t.get("issuetype", "Task")},
                        "labels": t.get("labels", [])}}
     req = urllib.request.Request(f"{site}/rest/api/2/issue", data=json.dumps(body).encode(), method="POST",
                                  headers={"Authorization": f"Basic {auth}", "Content-Type": "application/json",

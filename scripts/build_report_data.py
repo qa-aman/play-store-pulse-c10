@@ -72,7 +72,7 @@ def mask(text: str) -> str:
     text = re.sub(r"\S+@\S+", "[email]", text)
     text = re.sub(r"\+?\d[\d\s-]{7,}\d", "[number]", text)
     text = re.sub(r"#?\b[A-Z0-9]{8,}\b", "[id]", text)
-    return text
+    return text.replace("{", "(").replace("}", ")")
 
 
 def pct(part: float, whole: float) -> float:

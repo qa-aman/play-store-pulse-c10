@@ -1,0 +1,6 @@
+{
+ "note": "Company calendar facts the email checker reads. Read-only for agents: only Aman edits this file. Seeded by Claude on 20-12-2026, check the dates.",
+ "quiet_periods": [
+  {"from": "24-12-2026", "to": "01-01-2027", "why": "year-end break, most teams away"}
+ ]
+}

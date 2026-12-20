@@ -1,0 +1,26 @@
+{
+ "audience": "team",
+ "goal": "request",
+ "frameworks": [
+  "BLUF",
+  "Writing for Busy Readers",
+  "Make responding easy"
+ ],
+ "to": [],
+ "cc": [],
+ "subject": "Support still tops 1 and 2 star reviews at 31.3%: your top 3 blockers",
+ "ask": "Could your team share the top 3 reasons users do not get a resolution from support today, by 05-01-2027?",
+ "body": "Hi team,\n\nCould your team share the top 3 reasons users do not get a resolution from support today, by 05-01-2027? With reviews up to 18-12-2026, customer support is still the biggest issue in 1 and 2 star Play Store reviews with text, at 31.3%.\n\nWhy it matters: that is 431 reviews from 01-12-2026 to 18-12-2026. The share was 32.0% in the previous 18 days, so the problem is steady and is not easing on its own. Late delivery, the next issue, is at 16.9%. One user put it simply: \"they are not providing proper resolution at all.\"\n\nWhat I feel could help is a human escalation once the bot cannot solve the issue, starting with undelivered and missing-item orders. Your team knows the real blockers far better than the reviews do, so a short list of 3 is enough and I will take it from there.\n\nThe details and what done looks like are in Jira: [KAN-5](https://shipwithai-lab-team.atlassian.net/browse/KAN-5). Its latest comment has the numbers for 01-12-2026 to 18-12-2026.\n\nThe [full Play Store report](https://claude.ai/artifact/YDQtwVdjoFgKKK1v18Ws9o) has the daily trend and the rest of the data.\n\nAny doubt in this, just ask.\n\nBest,\nAman",
+ "sources": [
+  "data/report/01-12-2026_to_18-12-2026/complaints.json",
+  "data/report/01-12-2026_to_18-12-2026/kpis.json",
+  "data/report/run-log.md",
+  "emails/20-12-2026-support-team-reviews-dec-1-18-v2/jira_comment.json"
+ ],
+ "numbers_ok": [
+  "05-01-2027: deadline Aman set"
+ ],
+ "themes": [
+  "support"
+ ]
+}

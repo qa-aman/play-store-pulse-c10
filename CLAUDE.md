@@ -17,7 +17,9 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt   # setup
 .venv/bin/python scripts/build_report_data.py --label 11-2026                        # -> data/report/<label>/*.json
 .venv/bin/python scripts/render_page.py --label 11-2026 [--blobs blobs.json]         # -> index.html (+ db/ docs)
 .venv/bin/python .claude/skills/draft-email/scripts/check_email.py emails/<folder>/email.json            # must pass before saving
+.venv/bin/python .claude/skills/draft-email/scripts/evidence.py emails/<folder>/email.json               # evidence.md, must PASS before saving
 .venv/bin/python .claude/skills/draft-email/scripts/save_draft.py emails/<folder>/email.json [--update]  # Gmail draft, never sent
+.venv/bin/python scripts/audit_report.py --label 11-2026                                                 # recompute a report from the raw CSV
 .venv/bin/python scripts/create_jira.py emails/<folder>/jira.json --project KAN                         # one Jira Task
 ```
 
@@ -62,6 +64,18 @@ claude --agent zomato-pm
 ```
 
 As a subagent it has no question tool, so it stops and returns its open questions instead of guessing. Drafts only: the no-send guard applies to it too.
+
+Every email clears three gates before `save_draft.py` will save it: `check_email.py` (also blocks a quote from a theme the email does not declare in `themes`, and a deadline inside a quiet period in `config/calendar.json`, which only Aman edits), `evidence.py` (writes `evidence.md`: the report recomputed from the raw CSV by `scripts/audit_report.py`, and a source field for every number), and the `report-auditor` agent (`.claude/agents/report-auditor.md`, read-only, Sonnet, project memory of known defect classes), which judges claims, quote fit and the ask from the output alone. A subagent cannot start another subagent, so the auditor runs only when zomato-pm is the main session or when you call it yourself.
+
+## Architecture (keep it current)
+
+`docs/architecture.md` describes the whole zomato-pm system, and the Miro frame "zomato-pm · Architecture" (https://miro.com/app/board/uXjVEdFupS4=/?moveToWidget=3458764693930379514) draws it for Aman. Whenever you change an agent, a skill (steps, scripts, references), a project script, the hook or settings, `config/calendar.json`, CLAUDE.md, an agent's memory index or the monthly schedule, in the same task:
+
+1. Update `docs/architecture.md`.
+2. Update the matching boxes on the Miro frame (read it first, edit in place with the Miro canvas tools, never add a second frame).
+3. Run `.venv/bin/python scripts/arch_check.py --stamp`.
+
+`scripts/arch_check.py` lists every tracked file that changed since the last stamp, and the git pre-commit hook (`.git/hooks/pre-commit`, local only) runs it, so a commit fails while the architecture is stale. Tell Aman in the hand-over what changed on the board.
 
 ## Constraints to design around
 

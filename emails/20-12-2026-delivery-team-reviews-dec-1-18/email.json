@@ -1,0 +1,21 @@
+{
+ "audience": "team",
+ "goal": "request",
+ "frameworks": [
+  "BLUF",
+  "Writing for Busy Readers",
+  "Make responding easy"
+ ],
+ "to": [],
+ "cc": [],
+ "subject": "Late delivery in 16.9% of 1 and 2 star reviews: batching data",
+ "ask": "Could your team share the average delivery time for batched and for single orders in busy hours, by the end of next week?",
+ "body": "Hi team,\n\nCould your team share the average delivery time for batched and for single orders in busy hours, by the end of next week? With reviews up to 18-12-2026, late or delayed delivery is still the second biggest issue in 1 and 2 star Play Store reviews with text, at 16.9%.\n\nWhy it matters: that is 233 reviews from 01-12-2026 to 18-12-2026. The share was 17.8% in the previous 18 days, so it is easing a little but not going away. Delivery partner behaviour is at 11.2%, up from 10.7%, the only delivery theme that grew. Some users link cold food to batching: \"intentionally serving cold food in winters by coupling my order with that of others unnecessarily.\"\n\nThe two averages are enough. With them we can see together whether a limit on batching in busy hours is worth a test.\n\nThe details, user quotes and what done looks like are in Jira: [KAN-6](https://shipwithai-lab-team.atlassian.net/browse/KAN-6)\n\nThe [full Play Store report](https://claude.ai/artifact/YDQtwVdjoFgKKK1v18Ws9o) has the daily trend and the rest of the data.\n\nAny doubt in this, just ask.\n\nBest,\nAman",
+ "sources": [
+  "data/report/01-12-2026_to_18-12-2026/complaints.json",
+  "data/report/01-12-2026_to_18-12-2026/kpis.json",
+  "data/report/run-log.md",
+  "emails/19-12-2026-delivery-team-reviews/jira.json"
+ ],
+ "numbers_ok": []
+}

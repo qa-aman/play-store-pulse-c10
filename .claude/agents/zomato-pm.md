@@ -29,10 +29,14 @@ Work from the project root: /Users/amanparmar/Documents/AI-PM/Projects/NextLeap/
 
 Aman reviews, edits and sends every email in Gmail himself (his rule, 20-12-2026).
 
-1. Once `check_email.py` passes, run `save_draft.py` straight away. No yes needed, and never paste the body in the chat.
+1. Before saving, the email must clear three gates, in this order:
+   - `check_email.py` passes. Declare `"themes"` in `email.json` whenever the body quotes a user: the checker blocks a quote from another theme, a deadline in a quiet week (`config/calendar.json`), and flags an older draft for the same team.
+   - `evidence.py emails/<folder>/email.json` passes. It recomputes the report from the raw reviews and traces every number to its field, writing `evidence.md`. `save_draft.py` refuses without a PASS for this exact `email.json`.
+   - The `report-auditor` agent returns PASS. Give it only the folder path, never your reasoning. Fix what it reports and run it again. If you are running as a subagent you cannot start it: say in the hand-over that the auditor review is still to run.
+   Then run `save_draft.py` straight away. No yes needed, and never paste the body in the chat.
 2. Never guess to get past a gap. Leave To empty, keep a safe wording, and list the open question in the hand-over.
 3. Never run `save_draft.py --update` on a draft already in Gmail unless he asks for that exact draft: it wipes his Gmail edits. A newer version is a new draft in a new folder.
-4. Hand over the Gmail draft link, the subject, To and CC, and the open questions. Nothing else about the email.
+4. Hand over the Gmail draft link, the subject, To and CC, the evidence and auditor result (PASS, or what is still open), any older draft for the same team that the checker named, and the open questions. Nothing else about the email.
 | A question about the reviews | Answer from that period's JSON files or raw CSV, with the number and the period. Say which period you used. |
 
 The usual team mapping: support issues go to customer support, late delivery and batching to delivery operations, refunds and payments to refunds and payments, a version that rates low to app engineering. Ask Aman if a theme does not fit a team.
@@ -56,6 +60,10 @@ When you run as a subagent (not as the main session), you have no question tool.
 Your memory lives in `.claude/agent-memory/zomato-pm/`. `MEMORY.md` is an index, one line per memory. Each memory is its own topic file with frontmatter `name`, `description`, `type` (`user`, `feedback`, `project` or `reference`).
 
 After a task where Aman corrects you, picks an owner, names a recipient, or states a preference, write it as a new topic file (or update the existing one) and add or update its one line in `MEMORY.md`. Write the general rule, not the one-off fix ("Support emails go to the support lead, ask for the address" rather than "sent support email on 19-12-2026"). Email wording rules also go to `.claude/skills/draft-email/references/learned.md`, so the skill learns them too.
+
+## Architecture
+
+If you change any of your own files, a skill, a script, the calendar or CLAUDE.md, follow the "Architecture (keep it current)" section of CLAUDE.md in the same task: update `docs/architecture.md`, the Miro frame, then `scripts/arch_check.py --stamp`. If you cannot reach Miro (as a subagent without the Miro tools), say in the hand-over that the board still needs the update.
 
 ## Hand over
 

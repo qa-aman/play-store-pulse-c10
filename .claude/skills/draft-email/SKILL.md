@@ -40,7 +40,8 @@ Write `emails/<DD-MM-YYYY>-<slug>/email.json`:
   "ask": "Could your team check what shipped in 20.0.5 and share a view by 23-12-2026?",
   "body": "Hi Rohan,\n\n...\n\nBest,\nAman",
   "sources": ["data/report/01-12-2026_to_15-12-2026/versions.json"],
-  "numbers_ok": []
+  "numbers_ok": [],
+  "themes": ["app"]
 }
 ```
 
@@ -48,6 +49,8 @@ Write `emails/<DD-MM-YYYY>-<slug>/email.json`:
 2. `to` and `cc` hold only addresses Aman typed in this conversation. Otherwise leave them empty.
 3. Every link is written as `[words](https://...)` on the words it belongs to ("the [full report](url)", "in Jira: [KAN-5](url)"), never as a bare URL. The checker fails a bare URL, and the draft is saved as HTML so the words show as real hyperlinks.
 4. `sources` lists every file the facts came from. A number that is not in a source (a date Aman gave, a count he said) goes in `numbers_ok` with why.
+5. `themes` lists the report themes the email is about (keys from `complaints.json` or `praise.json`, such as `late` or `refund`). It is required whenever the body quotes a user, and every quote must come from one of these themes.
+6. A deadline is a fixed date (`by 05-01-2027`) or a phrase like "by the end of next week". Either one must not land in a quiet period in `config/calendar.json`.
 
 ## 5. Check it
 
@@ -55,7 +58,15 @@ Write `emails/<DD-MM-YYYY>-<slug>/email.json`:
 .venv/bin/python .claude/skills/draft-email/scripts/check_email.py emails/<folder>/email.json
 ```
 
-It fails on: subject over 70 characters, body over the audience's word limit, the ask not in the first 2 sentences after the greeting, a second question mark that asks something else, contractions, em or en dashes, semicolons, ISO or US dates, a missing sign-off, numbers not found in any source, and anything `slop_check.py` flags. Fix `email.json` and rerun until it passes. It also writes `email.txt`.
+It fails on: subject over 70 characters, body over the audience's word limit, the ask not in the first 2 sentences after the greeting, a second question mark that asks something else, contractions, em or en dashes, semicolons, ISO or US dates, a missing sign-off, numbers not found in any source, a quote that is not from one of the declared `themes`, a deadline that is past or in a quiet period, and anything `slop_check.py` flags. It warns when an earlier draft for the same team is still saved. Fix `email.json` and rerun until it passes. It also writes `email.txt`.
+
+Then build the evidence pack:
+
+```bash
+.venv/bin/python .claude/skills/draft-email/scripts/evidence.py emails/<folder>/email.json
+```
+
+It reruns the checker, recomputes any report named in `sources` from the raw reviews (`scripts/audit_report.py`), traces every number to the file and field it came from, and writes `evidence.md`. `save_draft.py` refuses unless `evidence.md` says PASS for this exact `email.json`, so any edit to the email means running it again. When a `report-auditor` agent is available, hand it the folder path for a read of what scripts cannot judge (claims, quote fit, the ask), and fix what it reports.
 
 ## 6. Review happens in Gmail, not in chat
 

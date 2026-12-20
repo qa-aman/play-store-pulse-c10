@@ -8,6 +8,7 @@ import json
 import re
 import subprocess
 import sys
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
@@ -30,6 +31,83 @@ def word_limit(audience: str) -> int:
 def sentences(text: str) -> list[str]:
     flat = re.sub(r"\s+", " ", text).strip()
     return [s for s in re.split(r"(?<=[.?!:])\s+(?=[A-Z0-9])", flat) if s]
+
+
+QUOTE = re.compile(r"[\"“]([^\"”]{20,})[\"”]")
+CALENDAR = Path("config/calendar.json")
+DMY = "%d-%m-%Y"
+
+
+def norm(t: str) -> str:
+    return re.sub(r"\s+", " ", t).strip().strip(".,!?").lower()
+
+
+def check_quotes(body: str, e: dict) -> list[str]:
+    """Every quoted user line must come from a theme in a complaints/praise source, and that theme must be declared."""
+    by_theme = {}
+    for s in e.get("sources", []):
+        p = Path(s)
+        if p.name in ("complaints.json", "praise.json") and p.exists():
+            for r in json.loads(p.read_text(encoding="utf-8"))["rows"]:
+                by_theme[r["theme"]] = norm(r.get("quote", ""))
+    declared = e.get("themes", [])
+    out = [f"themes lists {t!r}, which is not a theme in the sources" for t in declared if by_theme and t not in by_theme]
+    for m in QUOTE.finditer(body):
+        q = norm(m.group(1))
+        hit = [t for t, full in by_theme.items() if full and q in full]
+        short = m.group(1)[:50]
+        if not hit:
+            out.append(f'quote "{short}..." is not in any complaints/praise source: copy quotes from the report')
+        elif not declared:
+            out.append(f'quote "{short}..." is from theme {hit[0]!r}: add "themes" to email.json listing the themes this email covers')
+        elif not set(hit) & set(declared):
+            out.append(f'quote "{short}..." is from theme {hit[0]!r}, but this email covers {declared}: use a quote from its own theme')
+    return out
+
+
+def check_deadlines(body: str) -> list[str]:
+    """A deadline must not be past or inside a quiet period from config/calendar.json."""
+    today = date.today()
+    found = []
+    monday_next = today + timedelta(days=7 - today.weekday())
+    for pat, d in [(r"\bend of next week\b", monday_next + timedelta(days=4)),
+                   (r"\bend of (the|this) week\b", today + timedelta(days=(4 - today.weekday()) % 7)),
+                   (r"\bby next week\b", monday_next)]:
+        if re.search(pat, body, re.I):
+            found.append((re.search(pat, body, re.I).group(0), d))
+    for m in re.finditer(r"\b(?:by|before|until)\s+(\d{2}-\d{2}-\d{4})\b", body, re.I):
+        found.append((m.group(0), datetime.strptime(m.group(1), DMY).date()))
+    quiet = []
+    if CALENDAR.exists():
+        for q in json.loads(CALENDAR.read_text(encoding="utf-8")).get("quiet_periods", []):
+            quiet.append((datetime.strptime(q["from"], DMY).date(), datetime.strptime(q["to"], DMY).date(), q.get("why", "")))
+    out = []
+    for phrase, d in found:
+        if d < today:
+            out.append(f'deadline "{phrase}" ({d:%d-%m-%Y}) is already past')
+        for a, b, why in quiet:
+            if a <= d <= b:
+                out.append(f'deadline "{phrase}" lands on {d:%d-%m-%Y}, inside {a:%d-%m-%Y} to {b:%d-%m-%Y} ({why}): '
+                           f'use a fixed date from {b + timedelta(days=1):%d-%m-%Y} or later')
+    return out
+
+
+def older_drafts(path: Path, aud: str) -> list[str]:
+    """Warn when an earlier Gmail draft for the same team (folder name after the date) already exists."""
+    def team(folder: Path) -> str:
+        return re.sub(r"^\d{2}-\d{2}-\d{4}-", "", folder.name).split("-")[0]
+    here = path.parent.resolve()
+    out = []
+    for other in sorted(here.parent.glob("*/gmail_draft.json")):
+        f = other.parent
+        if f == here or team(f) != team(here):
+            continue
+        try:
+            draft = json.loads(other.read_text(encoding="utf-8")).get("draft_id")
+        except (OSError, json.JSONDecodeError):
+            continue
+        out.append(f"an earlier {team(here)} draft is still saved: {f.name} ({draft}). Name it in the hand-over so Aman can delete it in Gmail.")
+    return out
 
 
 def main() -> None:
@@ -112,6 +190,10 @@ def main() -> None:
             unsourced.append(m.group(0).rstrip(".,"))
     if unsourced:
         fails.append("numbers not in any source or numbers_ok: " + ", ".join(sorted(set(unsourced))))
+
+    fails += check_quotes(body, e)
+    fails += check_deadlines(body)
+    warns += older_drafts(path, aud)
 
     txt = path.parent / "email.txt"
     txt.write_text(f"Subject: {subject}\n\n{LINK.sub(r'\1 (\2)', body)}\n", encoding="utf-8")

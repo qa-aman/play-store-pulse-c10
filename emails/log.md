@@ -8,3 +8,8 @@
 | 19-12-2026 | leadership | inform | Play Store 01-12 to 18-12-2026: support still the top complaint | r8616775175366806986 | none, saved as drafted |
 | 19-12-2026 | leadership | inform | Play Store November 2026: support still the top complaint | r4885103442507101032 | none, saved as drafted (scheduled run) |
 | 20-12-2026 | team | request | Support still tops 1 and 2 star reviews at 31.3%: your top 3 blockers | r6641898158427199546 | none yet, newer version of the 19-12-2026 support draft |
+| 20-12-2026 | team | request | Late delivery in 16.9% of 1 and 2 star reviews: batching data | r-2302858817857834129 | none yet, newer version of the 19-12-2026 delivery draft |
+| 20-12-2026 | team | request | Refunds in 14.4% of 1 and 2 star reviews: how decisions are made | r-5496827370766885432 | none yet, newer version of the 19-12-2026 refunds draft |
+| 20-12-2026 | team | request | Support still tops 1 and 2 star reviews at 31.3%: your top 3 blockers | r7926724857803479009 | none yet, v2: fixed 05-01-2027 deadline, own-theme quote, auditor PASS, Jira comment posted |
+| 20-12-2026 | team | request | Late delivery in 16.9% of 1 and 2 star reviews: batching data | r4657023167359236712 | none yet, v2: fixed 05-01-2027 deadline, own-theme quote, auditor PASS, Jira comment posted |
+| 20-12-2026 | team | request | Refunds in 14.4% of 1 and 2 star reviews: how decisions are made | r-5421478998371077775 | none yet, v2: fixed 05-01-2027 deadline, own-theme quote, auditor PASS, Jira comment posted |

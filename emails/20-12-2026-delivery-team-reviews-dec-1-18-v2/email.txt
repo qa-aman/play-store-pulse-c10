@@ -1,0 +1,18 @@
+Subject: Late delivery in 16.9% of 1 and 2 star reviews: batching data
+
+Hi team,
+
+Could your team share the average delivery time for batched and for single orders in busy hours, by 05-01-2027? With reviews up to 18-12-2026, late or delayed delivery is still the second biggest issue in 1 and 2 star Play Store reviews with text, at 16.9%.
+
+Why it matters: that is 233 reviews from 01-12-2026 to 18-12-2026. The share was 17.8% in the previous 18 days, so it is easing a little but not going away. Delivery partner behaviour is at 11.2%, up from 10.7%, the only delivery theme that grew. A long wait hurts most when it ends badly: "Waited an hour then they said the restaurant was closed."
+
+The two averages are enough. With them we can see together whether a limit on batching in busy hours is worth a test.
+
+The details and what done looks like are in Jira: KAN-6 (https://shipwithai-lab-team.atlassian.net/browse/KAN-6). Its latest comment has the numbers for 01-12-2026 to 18-12-2026.
+
+The full Play Store report (https://claude.ai/artifact/YDQtwVdjoFgKKK1v18Ws9o) has the daily trend and the rest of the data.
+
+Any doubt in this, just ask.
+
+Best,
+Aman

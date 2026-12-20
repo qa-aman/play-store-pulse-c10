@@ -4,10 +4,12 @@ Usage: save_draft.py emails/<folder>/email.json [--dry-run] [--update]
 The body is sent as HTML: paragraphs, numbered lists, and [words](url) as real hyperlinks.
 --update rewrites the draft already saved for this folder (same draft id) instead of refusing.
 Reads config/email.json: {"gmail_account": "...", "gmail_connection": "<composio word_id>"}.
+Refuses unless evidence.md (from evidence.py) says PASS for this exact email.json.
 Checks Composio is on aman_workspace and that the connection's mailbox is gmail_account,
 refuses if gmail_draft.json already exists in the folder, then calls GMAIL_CREATE_EMAIL_DRAFT.
 """
 import argparse
+import hashlib
 import html
 import re
 import json
@@ -69,6 +71,12 @@ def main() -> None:
         sys.exit(f"A Gmail draft already exists for {folder}: {(folder / 'gmail_draft.json').read_text()}")
     if not (folder / "email.txt").exists():
         sys.exit("Run check_email.py first.")
+    ev = folder / "evidence.md"
+    want = hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+    ev_text = ev.read_text(encoding="utf-8") if ev.exists() else ""
+    if "Status: PASS" not in ev_text or f"(hash {want})" not in ev_text:
+        sys.exit("No passing evidence pack for this exact email.json. Run "
+                 f".claude/skills/draft-email/scripts/evidence.py {path} and fix what it reports.")
     e = json.loads(path.read_text(encoding="utf-8"))
     cfg = json.loads(Path("config/email.json").read_text(encoding="utf-8"))
     account, conn = cfg["gmail_account"], cfg["gmail_connection"]

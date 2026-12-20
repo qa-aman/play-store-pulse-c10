@@ -1,0 +1,18 @@
+Subject: Refunds in 14.4% of 1 and 2 star reviews: how decisions are made
+
+Hi team,
+
+Could your team share how refunds for missing or undelivered items are decided today, by 05-01-2027? With reviews up to 18-12-2026, refunds that were refused, partial or given as coupons came up in 14.4% of 1 and 2 star Play Store reviews with text.
+
+Why it matters: that is 198 reviews from 01-12-2026 to 18-12-2026, close to the 14.8% of the previous 18 days, so the issue is steady. Payment deducted or failed is at 7.5% (104 reviews), and missing or wrong items at 7.8%. When a refund does not come through, users read it as unfair, even with proof: "Inspite of writing a mail and giving photo proofs no refunds were issued."
+
+A short note on the current rules is enough: when a full refund is given, when it is partial, and when it becomes a coupon. From there we can see together whether a full refund to the original payment method is worth testing for missing and undelivered items.
+
+The details and what done looks like are in Jira: KAN-7 (https://shipwithai-lab-team.atlassian.net/browse/KAN-7). Its latest comment has the numbers for 01-12-2026 to 18-12-2026.
+
+The full Play Store report (https://claude.ai/artifact/YDQtwVdjoFgKKK1v18Ws9o) has the daily trend and the rest of the data.
+
+Any doubt in this, just ask.
+
+Best,
+Aman

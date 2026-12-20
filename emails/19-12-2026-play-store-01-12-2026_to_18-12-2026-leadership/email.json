@@ -1,0 +1,20 @@
+{
+ "audience": "leadership",
+ "goal": "inform",
+ "frameworks": [
+  "BLUF",
+  "Writing for Busy Readers",
+  "Smart Brevity"
+ ],
+ "to": [],
+ "cc": [],
+ "subject": "Play Store 01-12 to 18-12-2026: support still the top complaint",
+ "ask": "",
+ "body": "Hi all,\n\nSupport is still the top reason users give Zomato 1 and 2 stars on the Play Store. It came up in 31.3% of those reviews with text from 01-12-2026 to 18-12-2026.\n\nWhy it matters: the rating held at 4.0, down 0.01 on the previous 18 days, and support complaints only eased from 32.0% to 31.3%.\n\nKey points:\n1. Reviews: 9,484, with 18.0% at 1 star, up 0.1 points\n2. Next biggest complaints: late delivery at 16.9% and fees and charges at 14.8%\n3. App version 20.0.5 rates 3.88, below the 4.05 to 4.24 of the other versions\n4. We replied to 28.5% of reviews\n\nGo deeper: the [full report](https://claude.ai/artifact/YDQtwVdjoFgKKK1v18Ws9o) has the daily trend, user quotes and three proposed next steps.\n\nBest,\nAman",
+ "sources": [
+  "data/report/01-12-2026_to_18-12-2026/kpis.json",
+  "data/report/01-12-2026_to_18-12-2026/complaints.json",
+  "data/report/01-12-2026_to_18-12-2026/versions.json"
+ ],
+ "numbers_ok": []
+}

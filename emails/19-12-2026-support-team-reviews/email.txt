@@ -1,0 +1,18 @@
+Subject: Support is in 32.0% of our 1 and 2 star reviews: your view
+
+Hi team,
+
+Could your team share the top 3 reasons users do not get a resolution today, by the end of next week? Customer support came up in 32.0% of 1 and 2 star Play Store reviews with text from 01-12-2026 to 15-12-2026, the biggest issue by a wide margin.
+
+Why it matters: that is 388 reviews, and the share is close to the 32.5% of the 15 days before, so this is a steady pattern and not a one-off spike. One user put it simply: "they are not providing proper resolution at all."
+
+What I feel could help is a human escalation after the bot cannot solve the issue, starting with undelivered and missing-item orders. Your team knows the real blockers far better than the reviews do, so a short list from you is enough and I will take it from there.
+
+All the details, user quotes and what done looks like are in Jira: KAN-5 (https://shipwithai-lab-team.atlassian.net/browse/KAN-5)
+
+The full Play Store report (https://claude.ai/artifact/5tkU61z69WQpDdm4DSiAm2) has the daily trend and the rest of the data.
+
+Just correct me if I have read anything wrong.
+
+Best,
+Aman

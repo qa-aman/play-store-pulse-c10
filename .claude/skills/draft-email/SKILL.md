@@ -1,0 +1,76 @@
+---
+name: draft-email
+description: Draft any work email for Aman as a PM, picking the communication framework by audience and goal, checking it mechanically and saving it as a Gmail draft (never sends). Audiences are leadership, manager, team, colleagues, cross-functional stakeholders, customers and external people. Goals are inform, decide, request, persuade, sell or help a customer, bad news or pushback, feedback or conflict, and negotiate. Use when the user says "/draft-email", "draft an email", "write a mail to", "email my manager", "reply to this customer", "follow up with", "push back on", "send an update to the team", or asks for any email in his name.
+argument-hint: "[who it is for] [what you need from them]"
+---
+
+# Draft email
+
+Every email gets three layers: the base rules, one audience file and one goal file. Run commands from the project root. Each email lives in its own folder, `emails/<DD-MM-YYYY>-<slug>/`.
+
+## 1. Read what this skill has learned
+
+Read `references/learned.md` first. Its rules come from Aman's own edits and win over everything below.
+
+## 2. Get the three inputs
+
+From `$ARGUMENTS` and the conversation, find:
+
+1. **Audience**: one of `leadership`, `manager`, `team`, `colleague`, `stakeholder`, `customer`, `external`.
+2. **Goal**: one of `inform`, `decide`, `request`, `persuade`, `sell`, `bad-news`, `feedback`, `negotiate`.
+3. **Source material**: the files, report, thread or facts the email rests on, and the recipient's name if known.
+
+If any of the three is unclear, ask with AskUserQuestion (one call, up to 3 questions). Never guess a name, an address or a fact. If the email answers a Gmail thread, read the thread first (Composio `GMAIL_FETCH_MESSAGE_BY_THREAD_ID` on the account in `config/email.json`).
+
+## 3. Load the frameworks
+
+Read `references/base.md`, `references/audiences/<audience>.md` and `references/goals/<goal>.md`. Only those three, plus the global `aman-writing-style` skill for the voice. For a short one-to-one note to a person outside a work thread, use `~/.claude/rules/personal-voice.md` for the voice instead, and say so.
+
+## 4. Write email.json
+
+Write `emails/<DD-MM-YYYY>-<slug>/email.json`:
+
+```json
+{
+  "audience": "stakeholder",
+  "goal": "request",
+  "frameworks": ["BLUF", "Writing for Busy Readers", "Make responding easy"],
+  "to": [], "cc": [],
+  "subject": "Need your read on version 20.0.5 by 23-12-2026",
+  "ask": "Could your team check what shipped in 20.0.5 and share a view by 23-12-2026?",
+  "body": "Hi Rohan,\n\n...\n\nBest,\nAman",
+  "sources": ["data/report/01-12-2026_to_15-12-2026/versions.json"],
+  "numbers_ok": []
+}
+```
+
+1. `ask` is the one thing you want from the reader, copied exactly as it appears in the body. Use `""` only for a pure inform email.
+2. `to` and `cc` hold only addresses Aman typed in this conversation. Otherwise leave them empty.
+3. Every link is written as `[words](https://...)` on the words it belongs to ("the [full report](url)", "in Jira: [KAN-5](url)"), never as a bare URL. The checker fails a bare URL, and the draft is saved as HTML so the words show as real hyperlinks.
+4. `sources` lists every file the facts came from. A number that is not in a source (a date Aman gave, a count he said) goes in `numbers_ok` with why.
+
+## 5. Check it
+
+```bash
+.venv/bin/python .claude/skills/draft-email/scripts/check_email.py emails/<folder>/email.json
+```
+
+It fails on: subject over 70 characters, body over the audience's word limit, the ask not in the first 2 sentences after the greeting, a second question mark that asks something else, contractions, em or en dashes, semicolons, ISO or US dates, a missing sign-off, numbers not found in any source, and anything `slop_check.py` flags. Fix `email.json` and rerun until it passes. It also writes `email.txt`.
+
+## 6. Show Aman the exact text
+
+Show the subject, the recipients and the full body, plus one line naming the frameworks used. For `customer`, `sell` or `external` emails, also list each fact about the recipient with the source line it came from, and say plainly if anything is a guess. Wait for his yes or edits.
+
+## 7. Save the Gmail draft
+
+```bash
+.venv/bin/python .claude/skills/draft-email/scripts/save_draft.py emails/<folder>/email.json
+```
+
+It checks Composio is on `aman_workspace` and that the connection in `config/email.json` really is that mailbox, then creates the draft and writes `gmail_draft.json`. It refuses if a draft already exists for this folder, unless `--update` is passed, which rewrites that same draft (use it when Aman asks for a change to a saved draft, and ask first if he may have added recipients in Gmail, since the update resets them to `to` and `cc`). Never call a send tool. Aman sends it himself.
+
+Sending is blocked in this project, even if Aman asks: the hook `.claude/hooks/no-send-guard.py` and deny rules in `.claude/settings.json` stop every send, reply and forward call, Gmail in the browser, and edits to the guard itself. If he asks to send, do not look for a way around it: say the draft is ready in Gmail and that he sends it himself.
+
+## 8. Learn from his edits
+
+When Aman changes the draft (in chat, or later says what he changed in Gmail), add one line to `references/learned.md` under the audience or goal it applies to: the general rule, not the one-off fix. Append a row to `emails/log.md`: `| <DD-MM-YYYY> | <audience> | <goal> | <subject> | <draft id or "not saved"> | <what he changed> |`.

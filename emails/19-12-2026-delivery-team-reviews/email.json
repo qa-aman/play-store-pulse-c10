@@ -1,0 +1,18 @@
+{
+ "audience": "stakeholder",
+ "goal": "request",
+ "frameworks": [
+  "BLUF",
+  "Writing for Busy Readers",
+  "Make responding easy"
+ ],
+ "to": [],
+ "cc": [],
+ "numbers_ok": [],
+ "subject": "Late delivery in 16.5% of 1 and 2 star reviews: need your data",
+ "ask": "Could your team share how delivery times for batched orders compare with single orders in busy hours, by the end of next week?",
+ "body": "Hi team,\n\nCould your team share how delivery times for batched orders compare with single orders in busy hours, by the end of next week? Late or delayed delivery came up in 16.5% of 1 and 2 star Play Store reviews with text from 01-12-2026 to 15-12-2026, the second biggest issue after support.\n\nWhy it matters: that is 200 reviews. The share is down from 18.0% in the 15 days before, which is good news, and some users link late and cold food to orders being batched. One long-time Gold member wrote: \"every order gets batched with another delivery due to 'high demand.' My food is never on time anymore.\"\n\nTwo numbers are enough: the average delivery time for batched and for single orders. With those we can see whether a limit on batching in busy hours is worth a test.\n\nAll the details, user quotes and what done looks like are in Jira: [KAN-6](https://shipwithai-lab-team.atlassian.net/browse/KAN-6)\n\nThe [full Play Store report](https://claude.ai/artifact/5tkU61z69WQpDdm4DSiAm2) has the daily trend and the rest of the data.\n\nBest,\nAman",
+ "sources": [
+  "data/report/01-12-2026_to_15-12-2026/complaints.json"
+ ]
+}

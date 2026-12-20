@@ -1,0 +1,7 @@
+{"headline": "Support is still the top complaint",
+ "version_note": "Version 20.0.5 rates 3.88, below the 4.05 to 4.24 of the other versions, so check what shipped in it.",
+ "asks": [
+  {"title": "Give users a path to a human", "body": "Support comes up in 31.3% of 1 and 2 star reviews. Add a human escalation after the bot fails, starting with undelivered and missing-item orders."},
+  {"title": "Fix delivery time estimates", "body": "Late delivery is the second biggest issue at 16.9%. Review order batching in busy hours and how the delivery time shown at checkout is set."},
+  {"title": "Show the full fee breakdown early", "body": "Fees and charges come up in 14.8% of negative reviews. Show every fee before checkout so the final price does not surprise users."}
+ ]}

@@ -1,0 +1,1 @@
+{"title": "Rating by app version", "description": "App versions with enough reviews in the period: count, average rating and 1 star share.", "source": {"kind": "file", "url": "/_blob/2dcc6437a65620058c4faf4bcbb5522c", "name": "versions.json", "format": "json"}, "updated": {"at": "2026-12-19T09:24:46+00:00", "by": "build_report_data.py"}, "fixed": true}

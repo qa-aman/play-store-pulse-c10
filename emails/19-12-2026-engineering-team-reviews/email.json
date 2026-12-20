@@ -1,0 +1,18 @@
+{
+ "audience": "stakeholder",
+ "goal": "request",
+ "frameworks": [
+  "BLUF",
+  "Writing for Busy Readers",
+  "Make responding easy"
+ ],
+ "to": [],
+ "cc": [],
+ "numbers_ok": [],
+ "subject": "Version 20.0.5 rates 3.85: what changed in that release?",
+ "ask": "Could your team share what changed in app version 20.0.5, by the end of next week?",
+ "body": "Hi team,\n\nCould your team share what changed in app version 20.0.5, by the end of next week? In Play Store reviews from 01-12-2026 to 15-12-2026, it rates 3.85, below the 4.03 to 4.09 of the other versions.\n\nWhy it matters: 21.3% of its 267 reviews are 1 star, against 14.9% to 17.2% for the other versions. If one change in that release explains the gap, fixing it could lift the overall rating.\n\nA short list of what shipped in 20.0.5 is enough, and I will match it against what users wrote.\n\nAll the details, user quotes and what done looks like are in Jira: [KAN-8](https://shipwithai-lab-team.atlassian.net/browse/KAN-8)\n\nThe [full Play Store report](https://claude.ai/artifact/5tkU61z69WQpDdm4DSiAm2) has the daily trend and the rest of the data.\n\nBest,\nAman",
+ "sources": [
+  "data/report/01-12-2026_to_15-12-2026/versions.json"
+ ]
+}

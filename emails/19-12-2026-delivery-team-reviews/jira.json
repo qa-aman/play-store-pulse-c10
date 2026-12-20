@@ -1,0 +1,10 @@
+{
+ "summary": "Play Store reviews: late delivery and batched orders (16.5% of negative reviews)",
+ "description": "h3. Problem\nLate or delayed delivery is the second biggest issue in negative Play Store reviews. Some users link late and cold food to orders being batched.\n\nh3. Data\n* Late or delayed delivery: 16.5% of 1 and 2 star reviews with text (200 reviews), 18.0% in the 15 days before\n* Related: Food quality: cold, stale, unsafe: 7.8% of 1 and 2 star reviews with text (95 reviews), 9.0% in the 15 days before\n* Related: Orders cancelled: 9.7% of 1 and 2 star reviews with text (118 reviews), 10.1% in the 15 days before\n\nh3. What users say\n{quote}I've been a frequent user for years and a gold member , yet lately every order gets batched with another delivery due to 'high demand.' My food is never on time anymore.{quote}\n{quote}intentionally serving cold food in winters by coupling my order with that of others unnecessarily{quote}\n\nh3. Ask\nShare the average delivery time for batched and for single orders in busy hours.\n\nh3. Idea to test (open for discussion)\nA limit on batching in busy hours.\n\nh3. Done when\n* Both averages shared with the PM\n* Decision on whether a batching test is worth running\n\nSource: Google Play reviews of the Zomato Android app, India listing, English, 01-12-2026 to 15-12-2026, compared with 16-11-2026 to 30-11-2026.\nFull report: https://claude.ai/artifact/5tkU61z69WQpDdm4DSiAm2",
+ "issuetype": "Task",
+ "labels": [
+  "play-store-pulse"
+ ],
+ "key": "KAN-6",
+ "url": "https://shipwithai-lab-team.atlassian.net/browse/KAN-6"
+}

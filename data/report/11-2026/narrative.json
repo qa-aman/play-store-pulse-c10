@@ -1,0 +1,9 @@
+{
+  "headline": "Support is still what users complain about most",
+  "version_note": "No version stands out as a problem release: every version with 300 or more reviews rates between 4.01 and 4.3.",
+  "asks": [
+    {"title": "Give users a path to a human", "body": "Customer support is in 30.1% of 1 and 2 star reviews with text, the same as October. Proposal for the PM to edit: add a clear escalation to a human agent after the chatbot."},
+    {"title": "Find the cause of late deliveries", "body": "Late or delayed delivery rose from 15.4% to 17.2% of complaints, the biggest rise this month. Proposal: ask the delivery team to match these reviews to order delay data by city."},
+    {"title": "Show fees before checkout", "body": "High prices, fees and charges come up in 16.1% of complaints. Proposal: test showing the full fee breakdown on the menu page, before the cart, and track the share next month."}
+  ]
+}

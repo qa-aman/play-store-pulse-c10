@@ -1,0 +1,1 @@
+{"title": "Headline numbers", "description": "Review count, average rating, 1 star share and reply rate for the period, with the previous period and the change.", "source": {"kind": "file", "url": "/_blob/9e1f436da28b58743370e011778782d9", "name": "kpis.json", "format": "json"}, "updated": {"at": "2026-12-19T10:20:45+00:00", "by": "build_report_data.py"}, "fixed": true}

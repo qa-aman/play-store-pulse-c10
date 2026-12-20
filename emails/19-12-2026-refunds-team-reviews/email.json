@@ -1,0 +1,18 @@
+{
+ "audience": "stakeholder",
+ "goal": "request",
+ "frameworks": [
+  "BLUF",
+  "Writing for Busy Readers",
+  "Make responding easy"
+ ],
+ "to": [],
+ "cc": [],
+ "numbers_ok": [],
+ "subject": "Refunds in 14.9% of 1 and 2 star reviews: how decisions are made",
+ "ask": "Could your team share how refunds for missing or undelivered items are decided today, by the end of next week?",
+ "body": "Hi team,\n\nCould your team share how refunds for missing or undelivered items are decided today, by the end of next week? Refunds that were refused, partial or given as coupons came up in 14.9% of 1 and 2 star Play Store reviews with text from 01-12-2026 to 15-12-2026.\n\nWhy it matters: that is 180 reviews, close to the 15.2% of the 15 days before. When a refund does not come through, users read it as unfair, even when they have shared proof. One user wrote: \"Inspite of writing a mail and giving photo proofs no refunds were issued.\"\n\nA short note on the current rules is enough: when a full refund is given, when it is partial, and when it becomes a coupon. From there we can see together whether a full refund to the original payment method is worth testing for missing and undelivered items.\n\nAll the details, user quotes and what done looks like are in Jira: [KAN-7](https://shipwithai-lab-team.atlassian.net/browse/KAN-7)\n\nThe [full Play Store report](https://claude.ai/artifact/5tkU61z69WQpDdm4DSiAm2) has the daily trend and the rest of the data.\n\nBest,\nAman",
+ "sources": [
+  "data/report/01-12-2026_to_15-12-2026/complaints.json"
+ ]
+}

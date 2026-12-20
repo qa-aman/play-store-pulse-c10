@@ -1,0 +1,10 @@
+{
+ "summary": "Play Store reviews: support does not resolve issues (32.0% of negative reviews)",
+ "description": "h3. Problem\nCustomer support is the top issue in negative Play Store reviews.\n\nh3. Data\n* Customer support unreachable or unhelpful: 32.0% of 1 and 2 star reviews with text (388 reviews), 32.5% in the 15 days before\n* Related: Refunds refused, partial or given as coupons: 14.9% of 1 and 2 star reviews with text (180 reviews), 15.2% in the 15 days before\n* Related: Missing, wrong or incomplete items: 7.9% of 1 and 2 star reviews with text (96 reviews), 8.4% in the 15 days before\n\nh3. What users say\n{quote}Worst service ever, never gonna order from Zomato again, updating my review, I cant give less than one star otherwise i would i have given it, they are not providing proper resolution at all. Worst service.{quote}\n\nh3. Ask\nShare the top 3 reasons users do not get a resolution today.\n\nh3. Idea to test (open for discussion)\nHuman escalation after the bot cannot solve the issue, starting with undelivered and missing-item orders.\n\nh3. Done when\n* Top 3 reasons shared with the PM\n* One change agreed for a test\n\nSource: Google Play reviews of the Zomato Android app, India listing, English, 01-12-2026 to 15-12-2026, compared with 16-11-2026 to 30-11-2026.\nFull report: https://claude.ai/artifact/5tkU61z69WQpDdm4DSiAm2",
+ "issuetype": "Task",
+ "labels": [
+  "play-store-pulse"
+ ],
+ "key": "KAN-5",
+ "url": "https://shipwithai-lab-team.atlassian.net/browse/KAN-5"
+}

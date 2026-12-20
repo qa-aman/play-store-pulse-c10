@@ -1,0 +1,1 @@
+{"title": "Daily rating", "description": "Reviews, average rating and 1 star share for each day of the period.", "source": {"kind": "file", "url": "/_blob/44899b849e35abdf11828e468feae2ef", "name": "daily.json", "format": "json"}, "updated": {"at": "2026-12-19T09:24:46+00:00", "by": "build_report_data.py"}, "fixed": true}

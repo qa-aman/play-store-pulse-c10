@@ -1,0 +1,10 @@
+{
+ "summary": "Play Store reviews: app version 20.0.5 rates 3.85, below other versions",
+ "description": "h3. Problem\nApp version 20.0.5 has a lower rating and more 1 star reviews than the other versions in the period.\n\nh3. Data\n||Version||Reviews||Avg rating||1 star share||\n|20.0.4|221|4.03|14.9%|\n|20.0.5|267|3.85|21.3%|\n|20.0.7|2089|4.05|17.2%|\n|20.0.8|2846|4.09|16.1%|\n|20.0.9|1313|4.07|16.3%|\n\n* Related: App bugs, login and location issues: 3.5% of 1 and 2 star reviews with text (43 reviews), 2.4% in the 15 days before\n\nh3. Ask\nShare what changed in version 20.0.5 so the PM can match it against what users wrote.\n\nh3. Done when\n* List of changes in 20.0.5 shared with the PM\n* Any change linked to the drop has an owner\n\nSource: Google Play reviews of the Zomato Android app, India listing, English, 01-12-2026 to 15-12-2026, compared with 16-11-2026 to 30-11-2026.\nFull report: https://claude.ai/artifact/5tkU61z69WQpDdm4DSiAm2",
+ "issuetype": "Task",
+ "labels": [
+  "play-store-pulse"
+ ],
+ "key": "KAN-8",
+ "url": "https://shipwithai-lab-team.atlassian.net/browse/KAN-8"
+}

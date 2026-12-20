@@ -1,0 +1,144 @@
+{
+ "rows": [
+  {
+   "theme": "support",
+   "label": "Customer support unreachable or unhelpful",
+   "reviews": 388,
+   "share_pct": 32.0,
+   "quote": "Worst service ever, never gonna order from Zomato again, updating my review, I cant give less than one star otherwise i would i have given it, they are not providing proper resolution at all. Worst service.",
+   "quote_rating": 1,
+   "quote_date": "13-12-2026",
+   "prev_share_pct": 32.5,
+   "change_pts": -0.5,
+   "rank": 1
+  },
+  {
+   "theme": "late",
+   "label": "Late or delayed delivery",
+   "reviews": 200,
+   "share_pct": 16.5,
+   "quote": "I've been a frequent user for years and a gold member , yet lately every order gets batched with another delivery due to 'high demand.' My food is never on time anymore.",
+   "quote_rating": 1,
+   "quote_date": "14-12-2026",
+   "prev_share_pct": 18.0,
+   "change_pts": -1.5,
+   "rank": 2
+  },
+  {
+   "theme": "refund",
+   "label": "Refunds refused, partial or given as coupons",
+   "reviews": 180,
+   "share_pct": 14.9,
+   "quote": "Last week I ordered from a chineese restaurant, some of the items in the order were not delivered. Inspite of writing a mail and giving photo proofs no refunds were issued. Instead I got apologies. They are literally thiefs. BE AWARE!!",
+   "quote_rating": 1,
+   "quote_date": "10-12-2026",
+   "prev_share_pct": 15.2,
+   "change_pts": -0.3,
+   "rank": 3
+  },
+  {
+   "theme": "fees",
+   "label": "High prices, fees and charges",
+   "reviews": 171,
+   "share_pct": 14.1,
+   "quote": "horrible..... for every problem one reply sorry... unable to connect to the. will do complain and silence they don't have to hold a restaurant on delivery then for what they charges simply fraud",
+   "quote_rating": 1,
+   "quote_date": "08-12-2026",
+   "prev_share_pct": 15.0,
+   "change_pts": -0.9,
+   "rank": 4
+  },
+  {
+   "theme": "partner",
+   "label": "Delivery partner behaviour",
+   "reviews": 137,
+   "share_pct": 11.3,
+   "quote": "bakwas hai ye zomato aur bakwss hai zomato ke delivery boy jo kisi ka bhi order leke bhag jate ki order de diya madhxhod sale",
+   "quote_rating": 1,
+   "quote_date": "15-12-2026",
+   "prev_share_pct": 10.4,
+   "change_pts": 0.9,
+   "rank": 5
+  },
+  {
+   "theme": "cancel",
+   "label": "Orders cancelled",
+   "reviews": 118,
+   "share_pct": 9.7,
+   "quote": "horrible service every time...cancel order every time, reassign new delivery parter. at last cancel the order from and keep quite. same story.",
+   "quote_rating": 1,
+   "quote_date": "15-12-2026",
+   "prev_share_pct": 10.1,
+   "change_pts": -0.4,
+   "rank": 6
+  },
+  {
+   "theme": "missing",
+   "label": "Missing, wrong or incomplete items",
+   "reviews": 96,
+   "share_pct": 7.9,
+   "quote": "There were items missing like in one order there was noodles missing and in the other order there was chicken burger ordered but found normal burger",
+   "quote_rating": 2,
+   "quote_date": "10-12-2026",
+   "prev_share_pct": 8.4,
+   "change_pts": -0.5,
+   "rank": 7
+  },
+  {
+   "theme": "food",
+   "label": "Food quality: cold, stale, unsafe",
+   "reviews": 95,
+   "share_pct": 7.8,
+   "quote": "intentionally serving cold food in winters by coupling my order with that of others unnecessarily",
+   "quote_rating": 1,
+   "quote_date": "13-12-2026",
+   "prev_share_pct": 9.0,
+   "change_pts": -1.2,
+   "rank": 8
+  },
+  {
+   "theme": "payment",
+   "label": "Payment deducted or failed",
+   "reviews": 95,
+   "share_pct": 7.8,
+   "quote": "bahut ghatiya system hai Man ke Chalo kisi ke pass upi nahin rahega to iska matlab yah nahin ki Kisi Ko COD ka option nahin diya jaega chalo theek hai night mein pay ka option rahata hai Magar De mein to rahana chahie na COD",
+   "quote_rating": 1,
+   "quote_date": "15-12-2026",
+   "prev_share_pct": 7.4,
+   "change_pts": 0.4,
+   "rank": 9
+  },
+  {
+   "theme": "app",
+   "label": "App bugs, login and location issues",
+   "reviews": 43,
+   "share_pct": 3.5,
+   "quote": "i use this app previous but currently i login the app but didn't login I am very frustrated and 😡 angry",
+   "quote_rating": 1,
+   "quote_date": "01-12-2026",
+   "prev_share_pct": 2.4,
+   "change_pts": 1.1,
+   "rank": 10
+  }
+ ],
+ "meta": [
+  {
+   "label": "build_report_data.py",
+   "value": "\"\"\"Build the leadership report data for one period from data/raw/reviews_<label>.csv.\n\nLabel: \"MM-YYYY\" or \"DD-MM-YYYY_to_DD-MM-YYYY\" (see periods.py).\nWrites data/report/<label>/{kpis,stars,daily,complaints,praise,versions}.json, each {rows, meta}.\nThemes are keyword regexes on reviews with more than 20 characters of text:\ncomplaints on 1-2 star reviews, praise on 4-5 star reviews. A review can hit several themes.\nIf the previous period's CSV exists (fetch with --compare), changes vs that period are added.\n\"\"\"\nimport argparse\nimport csv\nimport json\nimport re\nimport sys\nfrom collections import Counter, defaultdict\nfrom pathlib import Path\nfrom datetime import datetime\n\nsys.path.insert(0, str(Path(__file__).resolve().parent))\nimport periods  # noqa: E402\n\nROOT = Path(__file__).resolve().parent.parent\nRAW = ROOT / \"data\" / \"raw\"\nCODE = Path(__file__).read_text(encoding=\"utf-8\")\nMIN_TEXT = 20\nMIN_VERSION_REVIEWS_PER_30_DAYS = 300\n\nCOMPLAINTS = [\n    (\"support\", \"Customer support unreachable or unhelpful\",\n     r\"customer (care|service|support)|support|chat ?bot|\\bbot\\b|no response|not respond|human|agent|executive|helpline|resolution|resolve\"),\n    (\"refund\", \"Refunds refused, partial or given as coupons\",\n     r\"refund|money back|coupon|voucher|compensat|zomato (money|credit)\"),\n    (\"missing\", \"Missing, wrong or incomplete items\",\n     r\"missing|wrong (item|order|food|dish)|not received|did ?n.?t (receive|get)|incomplete|half (the )?(order|item)|items? (was|were) not\"),\n    (\"late\", \"Late or delayed delivery\",\n     r\"\\blate\\b|delay|waiting|\\bwait|took (so|too|very) long|on time|\\bhours?\\b\"),\n    (\"fees\", \"High prices, fees and charges\",\n     r\"charges?|\\bfees?\\b|price|expensive|costly|overpric|\\bgst\\b|\\btax|platform (fee|charge)|surge\"),\n    (\"cancel\", \"Orders cancelled\",\n     r\"cancel\"),\n    (\"food\", \"Food quality: cold, stale, unsafe\",\n     r\"\\bcold\\b|stale|quality|tasteless|spoil|rotten|\\bhair\\b|insect|undercooked|food poisoning|smell\"),\n    (\"payment\", \"Payment deducted or failed\",\n     r\"payment|deducted|\\bupi\\b|\\bcod\\b|cash on delivery|debited\"),\n    (\"partner\", \"Delivery partner behaviour\",\n     r\"delivery (boy|partner|guy|person|executive|agent)|\\brider|\\brude\\b|misbehav\"),\n    (\"app\", \"App bugs, login and location issues\",\n     r\"\\bbugs?\\b|crash|glitch|not (working|opening|loading)|\\blogin|\\botp\\b|\\bhang|\\berror|location\"),\n]\n\nPRAISE = [\n    (\"fast\", \"Fast, on-time delivery\", r\"\\bfast|quick|on time|speedy|in time\"),\n    (\"food\", \"Tasty, fresh food\", r\"tasty|delicious|good food|fresh|hot food|\\btaste\"),\n    (\"easy\", \"Easy, smooth app\", r\"\\beasy|user friendly|smooth|convenient|simple|interface|\\bui\\b\"),\n    (\"offers\", \"Offers, discounts and Gold\", r\"offers?|discount|\\bdeals?|cashback|\\bgold\\b|affordable\"),\n    (\"service\", \"Helpful service and delivery partners\", r\"service|support|helpful|polite|delivery (boy|partner)\"),\n    (\"choice\", \"Wide choice of restaurants\", r\"variety|options|choices|restaurants\"),\n]\n\n\ndef load(label: str) -> list[dict]:\n    path = RAW / f\"reviews_{label}.csv\"\n    if not path.exists():\n        return []\n    rows = list(csv.DictReader(path.open(encoding=\"utf-8\")))\n    for r in rows:\n        r[\"rating\"] = int(r[\"rating\"])\n        r[\"thumbs_up\"] = int(r[\"thumbs_up\"] or 0)\n    return rows\n\n\ndef mask(text: str) -> str:\n    text = re.sub(r\"\\S+@\\S+\", \"[email]\", text)\n    text = re.sub(r\"\\+?\\d[\\d\\s-]{7,}\\d\", \"[number]\", text)\n    text = re.sub(r\"#?\\b[A-Z0-9]{8,}\\b\", \"[id]\", text)\n    return text\n\n\ndef pct(part: float, whole: float) -> float:\n    return round(100 * part / whole, 1) if whole else 0.0\n\n\ndef avg(rows: list[dict]) -> float:\n    return round(sum(r[\"rating\"] for r in rows) / len(rows), 2) if rows else 0.0\n\n\ndef kpi_values(rows: list[dict]) -> dict:\n    return {\n        \"reviews\": len(rows),\n        \"avg_rating\": avg(rows),\n        \"one_star_pct\": pct(sum(r[\"rating\"] == 1 for r in rows), len(rows)),\n        \"text_reviews\": sum(len(r[\"review_text\"]) > MIN_TEXT for r in rows),\n        \"reply_rate_pct\": pct(sum(bool(r[\"reply_text\"]) for r in rows), len(rows)),\n    }\n\n\ndef tag(rows: list[dict], themes: list, stars: set[int]) -> tuple[list[dict], dict]:\n    pool = [r for r in rows if r[\"rating\"] in stars and len(r[\"review_text\"]) > MIN_TEXT]\n    hits = defaultdict(list)\n    for r in pool:\n        low = r[\"review_text\"].lower()\n        for key, _, pattern in themes:\n            if re.search(pattern, low):\n                hits[key].append(r)\n    return pool, hits\n\n\ndef pick_quotes(themes: list, hits: dict, want_low: bool) -> dict:\n    n_themes = Counter(r[\"review_id\"] for h in hits.values() for r in h)\n    used, quotes = set(), {}\n    for key, _, _ in themes:\n        cands = [r for r in hits.get(key, []) if 60 <= len(r[\"review_text\"]) <= 240 and r[\"review_id\"] not in used]\n        cands.sort(key=lambda r: (-n_themes[r[\"review_id\"]], r[\"thumbs_up\"], -r[\"rating\"] if want_low else r[\"rating\"]), reverse=True)\n        if cands:\n            used.add(cands[0][\"review_id\"])\n            quotes[key] = (mask(cands[0][\"review_text\"]), cands[0][\"rating\"], cands[0][\"date\"][:10])\n    return quotes\n\n\ndef theme_rows(themes, rows, prev_rows, stars, want_low):\n    pool, hits = tag(rows, themes, stars)\n    ppool, phits = tag(prev_rows, themes, stars) if prev_rows else ([], {})\n    quotes = pick_quotes(themes, hits, want_low)\n    out = []\n    for key, label, _ in themes:\n        h = hits.get(key, [])\n        share = pct(len(h), len(pool))\n        row = {\"theme\": key, \"label\": label, \"reviews\": len(h), \"share_pct\": share,\n               \"quote\": quotes.get(key, (\"\", 0, \"\"))[0],\n               \"quote_rating\": quotes.get(key, (\"\", 0, \"\"))[1],\n               \"quote_date\": quotes.get(key, (\"\", 0, \"\"))[2]}\n        if ppool:\n            pshare = pct(len(phits.get(key, [])), len(ppool))\n            row[\"prev_share_pct\"] = pshare\n            row[\"change_pts\"] = round(share - pshare, 1)\n        out.append(row)\n    out.sort(key=lambda r: r[\"reviews\"], reverse=True)\n    for i, r in enumerate(out, 1):\n        r[\"rank\"] = i\n    return out, len(pool)\n\n\ndef main() -> None:\n    p = argparse.ArgumentParser(description=__doc__)\n    p.add_argument(\"--label\", required=True, help=\"MM-YYYY or DD-MM-YYYY_to_DD-MM-YYYY\")\n    args = p.parse_args()\n    label, prev = args.label, periods.previous(args.label)\n    min_ver = max(30, round(MIN_VERSION_REVIEWS_PER_30_DAYS * periods.days(label) / 30))\n    rows, prev_rows = load(label), load(prev)\n    if not rows:\n        raise SystemExit(f\"No data/raw/reviews_{label}.csv\")\n\n    out_dir = ROOT / \"data\" / \"report\" / label\n    out_dir.mkdir(parents=True, exist_ok=True)\n    base_meta = [{\"label\": \"build_report_data.py\", \"value\": CODE, \"type\": \"code\", \"lang\": \"python\"},\n                 {\"label\": \"Input\", \"value\": f\"reviews_{label}.csv\" + (f\", reviews_{prev}.csv\" if prev_rows else \"\")},\n                 {\"label\": \"Period\", \"value\": periods.name(label)}]\n\n    def write(name, data, extra=None):\n        meta = base_meta + (extra or [])\n        (out_dir / f\"{name}.json\").write_text(json.dumps({\"rows\": data, \"meta\": meta}, ensure_ascii=False, indent=1))\n\n    # KPIs, with previous month and change\n    k = kpi_values(rows)\n    if prev_rows:\n        pk = kpi_values(prev_rows)\n        for f in list(k):\n            k[f\"prev_{f}\"] = pk[f]\n            k[f\"change_{f}\"] = round(k[f] - pk[f], 2)\n    k[\"label\"], k[\"period_name\"] = label, periods.name(label)\n    k[\"prev_label\"] = prev if prev_rows else \"\"\n    k[\"prev_name\"] = periods.short_name(prev, label) if prev_rows else \"\"\n    k[\"min_version_reviews\"] = min_ver\n    write(\"kpis\", [k])\n\n    # Star mix\n    c, pc = Counter(r[\"rating\"] for r in rows), Counter(r[\"rating\"] for r in prev_rows)\n    stars = []\n    for s in range(5, 0, -1):\n        row = {\"stars\": s, \"reviews\": c[s], \"pct\": pct(c[s], len(rows))}\n        if prev_rows:\n            row[\"prev_pct\"] = pct(pc[s], len(prev_rows))\n        stars.append(row)\n    write(\"stars\", stars)\n\n    # Daily trend\n    by_day = defaultdict(list)\n    for r in rows:\n        by_day[r[\"date\"][:10]].append(r)\n    daily = []\n    for i, d in enumerate(sorted(by_day, key=lambda d: datetime.strptime(d, \"%d-%m-%Y\")), 1):\n        g = by_day[d]\n        daily.append({\"date\": d, \"day\": i, \"reviews\": len(g), \"avg_rating\": avg(g),\n                      \"one_star_pct\": pct(sum(r[\"rating\"] == 1 for r in g), len(g))})\n    write(\"daily\", daily)\n\n    # Themes\n    comp, neg_n = theme_rows(COMPLAINTS, rows, prev_rows, {1, 2}, True)\n    write(\"complaints\", comp, [{\"label\": \"Base\", \"value\": f\"{neg_n} reviews of 1-2 stars with text; share = theme reviews / base; a review can hit several themes\"}])\n    praise, pos_n = theme_rows(PRAISE, rows, prev_rows, {4, 5}, False)\n    write(\"praise\", praise, [{\"label\": \"Base\", \"value\": f\"{pos_n} reviews of 4-5 stars with text\"}])\n\n    # App versions with enough reviews\n    by_ver = defaultdict(list)\n    for r in rows:\n        if r[\"app_version\"]:\n            by_ver[r[\"app_version\"]].append(r)\n    vers = [{\"version\": v, \"reviews\": len(g), \"avg_rating\": avg(g),\n             \"one_star_pct\": pct(sum(r[\"rating\"] == 1 for r in g), len(g))}\n            for v, g in by_ver.items() if len(g) >= min_ver]\n    vers.sort(key=lambda r: [int(x) for x in r[\"version\"].split(\".\") if x.isdigit()])\n    write(\"versions\", vers, [{\"label\": \"Filter\", \"value\": f\"versions with at least {min_ver} reviews in the period\"}])\n\n    print(f\"Wrote 6 files to {out_dir}\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+   "type": "code",
+   "lang": "python"
+  },
+  {
+   "label": "Input",
+   "value": "reviews_01-12-2026_to_15-12-2026.csv, reviews_16-11-2026_to_30-11-2026.csv"
+  },
+  {
+   "label": "Period",
+   "value": "01-12-2026 to 15-12-2026"
+  },
+  {
+   "label": "Base",
+   "value": "1212 reviews of 1-2 stars with text; share = theme reviews / base; a review can hit several themes"
+  }
+ ]
+}

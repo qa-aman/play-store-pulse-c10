@@ -1,0 +1,297 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="freeform">
+<!-- Template for the play-store-pulse skill. Fields in double braces are filled by scripts/render_page.py. -->
+<style>
+#dash-root{background:#fff}
+.zr{--ink:#0a0c12;--mut:#5b6170;--line:#e6e8ee;--red:#e23744;--redbg:#fdecee;--green:#1f8a4c;--blue:#0866ff;--soft:#f6f7f9;color:var(--ink);background:#fff;font-family:var(--font-anthropic-sans);color-scheme:light}
+.zr *{box-sizing:border-box;min-width:0}
+.zr h1{font:400 clamp(30px,4.2vw,46px)/1.08 var(--font-anthropic-serif);margin:0 0 12px;letter-spacing:-.01em}
+.zr h2{font-size:21px;line-height:1.25;margin:0 0 4px;font-weight:600}
+.zr .sub{color:var(--mut);font-size:14px;margin:0 0 18px}
+.zr .lede{font-size:18px;line-height:1.5;max-width:62ch;margin:0}
+.zr .lede b{font-weight:600}
+.zr .tag{display:inline-block;font-size:13px;color:var(--mut);margin-bottom:14px}
+.zr .head{border-top:6px solid var(--red);padding-top:22px;margin-bottom:28px}
+.zr .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:12px;margin-bottom:36px}
+.zr .kpi{border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-height:118px}
+.zr .kpi p{margin:0;color:var(--mut);font-size:13px}
+.zr .big{display:block;font:400 38px/1.1 var(--font-anthropic-serif);margin:6px 0 4px;font-variant-numeric:tabular-nums}
+.zr .chg{font-size:13px;font-variant-numeric:tabular-nums}
+.zr .good{color:var(--green)}.zr .bad{color:var(--red)}.zr .flat{color:var(--mut)}
+.zr section{margin-bottom:40px}
+.zr .two{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px}
+@media(max-width:820px){.zr .two{grid-template-columns:minmax(0,1fr)}}
+.zr .bars{display:grid;gap:10px;margin-top:14px;min-height:120px}
+.zr .bar{display:grid;grid-template-columns:minmax(0,1fr) 56px 64px;gap:4px 10px;align-items:center;font-size:14px}
+.zr .bar .lbl{grid-column:1/-1;display:flex;justify-content:space-between;gap:8px}
+.zr .track{grid-column:1;height:10px;background:var(--soft);border-radius:5px;overflow:hidden}
+.zr .fill{height:100%;border-radius:5px}
+.zr .val{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.zr .pts{text-align:right;font-size:12px;font-variant-numeric:tabular-nums}
+.zr .quotes{display:grid;gap:12px;margin-top:14px;min-height:120px}
+.zr blockquote{margin:0;padding:14px 16px;background:var(--redbg);border-radius:10px;font-size:15px;line-height:1.5}
+.zr blockquote footer{margin-top:8px;font-size:12px;color:var(--mut)}
+.zr blockquote strong{display:block;font-size:13px;margin-bottom:4px;color:var(--red)}
+.zr .chart{position:relative;min-height:240px;margin-top:10px}
+.zr .chart svg{display:block;width:100%;overflow:visible}
+.zr .chart text{fill:var(--mut);font-size:12px}
+.zr .tip{position:absolute;pointer-events:none;background:#fff;border:1px solid var(--line);box-shadow:0 4px 14px rgba(10,12,18,.12);border-radius:8px;padding:8px 10px;font-size:13px;line-height:1.4;white-space:nowrap}
+.zr .tablewrap{overflow-x:auto;margin-top:12px}
+.zr table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.zr th,.zr td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+.zr th:first-child,.zr td:first-child{text-align:left}
+.zr th{font-weight:600;color:var(--mut);font-size:13px}
+.zr .asks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:14px}
+.zr .ask{border:1px solid var(--line);border-left:4px solid var(--blue);border-radius:10px;padding:14px 16px}
+.zr .ask h3{font-size:16px;margin:0 0 6px}
+.zr .ask p{margin:0;font-size:14px;line-height:1.5;color:var(--mut)}
+.zr details{border-top:1px solid var(--line);padding-top:14px;font-size:14px;color:var(--mut);line-height:1.55}
+.zr summary{cursor:pointer;color:var(--ink);font-weight:600}
+.zr .err{color:var(--red);font-size:14px}
+</style>
+
+<div class="zr">
+  <header class="head" id="headline">
+    <span class="tag">Zomato Android app, Google Play reviews, India listing, English, 01-12-2026 to 18-12-2026</span>
+    <h1>Support is still the top complaint</h1>
+    <p class="lede">The average rating was <b class="dash-skeleton" data-draw="h-rating" data-source="kpis" data-field="avg_rating" data-row="0">—</b> stars across <b class="dash-skeleton" data-draw="h-reviews" data-source="kpis" data-field="reviews" data-row="0">—</b> reviews, <span class="dash-skeleton" data-draw="h-rating-chg" data-source="kpis" data-field="change_avg_rating" data-row="0">—</span> on the previous 18 days. <span class="dash-skeleton" data-draw="h-top" data-source="complaints" data-field="label" data-row="0">—</span> came up in <b class="dash-skeleton" data-draw="h-top-share" data-source="complaints" data-field="share_pct" data-row="0">—</b>% of 1 and 2 star reviews with text, the most of any issue.</p>
+  </header>
+
+  <div class="kpis" id="kpis">
+    <div class="kpi" id="kpi-rating" data-embeddable><p>Average rating</p><span class="big dash-skeleton" data-draw="k-avg_rating" data-source="kpis" data-field="avg_rating" data-row="0">—</span><span class="chg dash-skeleton" data-draw="c-avg_rating" data-source="kpis" data-field="change_avg_rating" data-row="0">—</span></div>
+    <div class="kpi" id="kpi-reviews" data-embeddable><p>Reviews in this period</p><span class="big dash-skeleton" data-draw="k-reviews" data-source="kpis" data-field="reviews" data-row="0">—</span><span class="chg dash-skeleton" data-draw="c-reviews" data-source="kpis" data-field="change_reviews" data-row="0">—</span></div>
+    <div class="kpi" id="kpi-onestar" data-embeddable><p>Share of 1 star reviews</p><span class="big dash-skeleton" data-draw="k-one_star_pct" data-source="kpis" data-field="one_star_pct" data-row="0">—</span><span class="chg dash-skeleton" data-draw="c-one_star_pct" data-source="kpis" data-field="change_one_star_pct" data-row="0">—</span></div>
+    <div class="kpi" id="kpi-reply" data-embeddable><p>Reviews Zomato replied to</p><span class="big dash-skeleton" data-draw="k-reply_rate_pct" data-source="kpis" data-field="reply_rate_pct" data-row="0">—</span><span class="chg dash-skeleton" data-draw="c-reply_rate_pct" data-source="kpis" data-field="change_reply_rate_pct" data-row="0">—</span></div>
+  </div>
+
+  <section id="complaints-section">
+    <div class="two">
+      <div id="complaints-card" data-embeddable>
+        <h2>What unhappy users complain about</h2>
+        <p class="sub">Share of 1 and 2 star reviews with text that mention each issue. Change in points vs the previous 18 days. A review can mention several issues.</p>
+        <div class="bars" data-draw="complaints" data-source="complaints"></div>
+      </div>
+      <div id="quotes-card" data-embeddable>
+        <h2>In their words</h2>
+        <p class="sub">One review for each of the top 3 issues. Numbers and IDs masked.</p>
+        <div class="quotes" data-draw="quotes" data-source="complaints"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="daily-section" data-embeddable>
+    <h2>Average rating by day</h2>
+    <p class="sub">Grey bars show how many reviews came in that day. Point at a day for details.</p>
+    <div class="chart" data-draw="daily" data-source="daily"></div>
+  </section>
+
+  <section id="mix-section">
+    <div class="two">
+      <div id="praise-card" data-embeddable>
+        <h2>What happy users praise</h2>
+        <p class="sub">Share of 4 and 5 star reviews with text that mention each theme.</p>
+        <div class="bars" data-draw="praise" data-source="praise"></div>
+      </div>
+      <div id="stars-card" data-embeddable>
+        <h2>Star mix</h2>
+        <p class="sub">Share of all reviews by stars. Change in points vs the previous 18 days.</p>
+        <div class="bars" data-draw="stars" data-source="stars"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="versions-section" data-embeddable>
+    <h2>Rating by app version</h2>
+    <p class="sub">Versions with at least 180 reviews in 01-12-2026 to 18-12-2026. Version 20.0.5 rates 3.88, below the 4.05 to 4.24 of the other versions, so check what shipped in it.</p>
+    <div class="tablewrap">
+      <table data-source="versions" data-row-key="version">
+        <thead><tr><th data-field="version">Version</th><th data-field="reviews">Reviews</th><th data-field="avg_rating">Avg rating</th><th data-field="one_star_pct">1 star share</th></tr></thead>
+        <tbody data-draw="versions"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="asks">
+    <h2>Proposed next steps</h2>
+    <p class="sub">The PM's recommendations for leadership, based on the issues above.</p>
+    <div class="asks">
+      <div class="ask"><h3>Give users a path to a human</h3><p>Support comes up in 31.3% of 1 and 2 star reviews. Add a human escalation after the bot fails, starting with undelivered and missing-item orders.</p></div>
+      <div class="ask"><h3>Fix delivery time estimates</h3><p>Late delivery is the second biggest issue at 16.9%. Review order batching in busy hours and how the delivery time shown at checkout is set.</p></div>
+      <div class="ask"><h3>Show the full fee breakdown early</h3><p>Fees and charges come up in 14.8% of negative reviews. Show every fee before checkout so the final price does not surprise users.</p></div>
+    </div>
+  </section>
+
+  <details id="method">
+    <summary>How these numbers are made</summary>
+    <p>Reviews come from the public Google Play listing for the Zomato app (India, English only), pulled with the open source google-play-scraper library. Reviews in other languages are not included. Issues and praise themes are matched by keywords on reviews with more than 20 characters of text, so they are a guide to what users talk about, not an exact count. Most reviews are star-only, so ratings use every review and themes use only reviews with text. The app version is the one the user had when writing the review.</p>
+  </details>
+</div>
+
+<script>
+{
+  const PREV = 'the previous 18 days';
+  const nf = d3.format(',');
+  const signed = (v, digits, unit) => (v > 0 ? '+' : v < 0 ? '−' : '±') + Math.abs(v).toFixed(digits) + unit;
+  const get = (id, el) => {
+    const d = dash.data(id);
+    if (d.status === 'loading') return null;
+    el.classList.remove('dash-skeleton');
+    if (d.status !== 'ok' || !d.data || !d.data.length) {
+      el.replaceChildren();
+      if (d.status === 'error') { const s = document.createElement('span'); s.className = 'err'; s.textContent = 'This part could not load.'; el.append(s); }
+      else el.textContent = '—';
+      return null;
+    }
+    return d.data;
+  };
+  const tone = (el, v, upIsGood) => {
+    el.classList.remove('good', 'bad', 'flat');
+    el.classList.add(v === 0 || upIsGood === null ? 'flat' : (v > 0) === upIsGood ? 'good' : 'bad');
+  };
+
+  const KPI = [
+    {f: 'avg_rating', fmt: (v) => v.toFixed(2), chg: (v) => signed(v, 2, ' vs ' + PREV), up: true},
+    {f: 'reviews', fmt: (v) => nf(v), chg: (v) => (v > 0 ? '+' : v < 0 ? '−' : '±') + nf(Math.abs(v)) + ' vs ' + PREV, up: null},
+    {f: 'one_star_pct', fmt: (v) => v.toFixed(1) + '%', chg: (v) => signed(v, 1, ' pts vs ' + PREV), up: false},
+    {f: 'reply_rate_pct', fmt: (v) => v.toFixed(1) + '%', chg: (v) => signed(v, 1, ' pts vs ' + PREV), up: true},
+  ];
+  for (const k of KPI) {
+    dash.draw('k-' + k.f, (el) => { const r = get('kpis', el); if (r) el.textContent = k.fmt(+r[0][k.f]); });
+    dash.draw('c-' + k.f, (el) => {
+      const r = get('kpis', el); if (!r) return;
+      const v = +r[0]['change_' + k.f];
+      if (Number.isNaN(v)) { el.textContent = 'No earlier data'; tone(el, 0, null); return; }
+      el.textContent = k.chg(v); tone(el, v, k.up);
+    });
+  }
+
+  dash.draw('h-rating', (el) => { const r = get('kpis', el); if (r) el.textContent = (+r[0].avg_rating).toFixed(2); });
+  dash.draw('h-reviews', (el) => { const r = get('kpis', el); if (r) el.textContent = nf(+r[0].reviews); });
+  dash.draw('h-rating-chg', (el) => {
+    const r = get('kpis', el); if (!r) return;
+    const v = +r[0].change_avg_rating;
+    el.textContent = v > 0 ? 'up ' + v.toFixed(2) : v < 0 ? 'down ' + Math.abs(v).toFixed(2) : 'flat';
+  });
+  dash.draw('h-top', (el) => { const r = get('complaints', el); if (r) el.textContent = r[0].label; });
+  dash.draw('h-top-share', (el) => { const r = get('complaints', el); if (r) el.textContent = (+r[0].share_pct).toFixed(1); });
+
+  const bars = (el, rows, opts) => {
+    el.replaceChildren();
+    const max = d3.max(rows, (r) => +r[opts.v]) || 1;
+    for (const r of rows) {
+      const row = document.createElement('div'); row.className = 'bar';
+      const lbl = document.createElement('div'); lbl.className = 'lbl';
+      const name = document.createElement('span'); name.textContent = opts.label(r);
+      lbl.append(name);
+      const track = document.createElement('div'); track.className = 'track';
+      const fill = document.createElement('div'); fill.className = 'fill';
+      fill.style.width = (100 * +r[opts.v] / max) + '%'; fill.style.background = opts.color;
+      track.append(fill);
+      const val = document.createElement('span'); val.className = 'val';
+      val.textContent = (+r[opts.v]).toFixed(1) + '%';
+      val.dataset.source = opts.src; val.dataset.field = opts.v; val.dataset.where = opts.key + '=' + encodeURIComponent(r[opts.key]);
+      const pts = document.createElement('span'); pts.className = 'pts';
+      if (r[opts.c] !== undefined && r[opts.c] !== null && r[opts.c] !== '') {
+        const c = +r[opts.c];
+        pts.textContent = signed(c, 1, ' pts');
+        pts.dataset.source = opts.src; pts.dataset.field = opts.c; pts.dataset.where = opts.key + '=' + encodeURIComponent(r[opts.key]);
+        tone(pts, c, opts.upIsGood);
+      }
+      row.append(lbl, track, val, pts);
+      el.append(row);
+    }
+  };
+
+  dash.draw('complaints', (el) => {
+    const r = get('complaints', el); if (!r) return;
+    bars(el, r, {src: 'complaints', key: 'theme', v: 'share_pct', c: 'change_pts', label: (x) => x.label, color: 'var(--red)', upIsGood: false});
+  });
+  dash.draw('praise', (el) => {
+    const r = get('praise', el); if (!r) return;
+    bars(el, r, {src: 'praise', key: 'theme', v: 'share_pct', c: 'change_pts', label: (x) => x.label, color: 'var(--green)', upIsGood: true});
+  });
+  dash.draw('stars', (el) => {
+    const r = get('stars', el); if (!r) return;
+    const rows = r.map((x) => ({...x, chg: x.prev_pct === undefined ? undefined : Math.round((+x.pct - +x.prev_pct) * 10) / 10}));
+    bars(el, rows, {src: 'stars', key: 'stars', v: 'pct', c: 'none', label: (x) => x.stars + (+x.stars === 1 ? ' star' : ' stars') + ', ' + nf(+x.reviews) + ' reviews', color: 'var(--ink)', upIsGood: null});
+    el.querySelectorAll('.bar').forEach((b, i) => {
+      const c = rows[i].chg; if (c === undefined) return;
+      const pts = b.querySelector('.pts'); pts.textContent = signed(c, 1, ' pts');
+      const s = +rows[i].stars; tone(pts, c, s >= 4 ? true : s <= 2 ? false : null);
+    });
+  });
+
+  dash.draw('quotes', (el) => {
+    const r = get('complaints', el); if (!r) return;
+    el.replaceChildren();
+    for (const x of r.filter((q) => q.quote).slice(0, 3)) {
+      const bq = document.createElement('blockquote');
+      const t = document.createElement('strong'); t.textContent = x.label;
+      const p = document.createElement('div'); p.textContent = '“' + x.quote + '”';
+      const f = document.createElement('footer'); f.textContent = x.quote_rating + (+x.quote_rating === 1 ? ' star, ' : ' stars, ') + x.quote_date;
+      bq.append(t, p, f); el.append(bq);
+    }
+  });
+
+  dash.draw('versions', (el) => {
+    const d = dash.data('versions');
+    if (d.status !== 'ok') { el.replaceChildren(); return; }
+    el.replaceChildren();
+    for (const r of d.data) {
+      const tr = document.createElement('tr');
+      for (const [v, f] of [[r.version], [nf(+r.reviews)], [(+r.avg_rating).toFixed(2)], [(+r.one_star_pct).toFixed(1) + '%']]) {
+        const td = document.createElement('td'); td.textContent = v; tr.append(td);
+      }
+      el.append(tr);
+    }
+  });
+
+  dash.draw('daily', (el) => {
+    const r = get('daily', el); if (!r) return;
+    el.replaceChildren();
+    const W = el.clientWidth || 600, H = 240, m = {t: 16, r: 12, b: 28, l: 36};
+    const rows = r.map((x) => ({...x, day: +x.day, avg: +x.avg_rating, n: +x.reviews, one: +x.one_star_pct}));
+    const x = d3.scaleBand().domain(rows.map((d) => d.day)).range([m.l, W - m.r]).padding(0.25);
+    const lo = d3.min(rows, (d) => d.avg), hi = d3.max(rows, (d) => d.avg);
+    const y = d3.scaleLinear().domain([Math.floor((lo - 0.1) * 10) / 10, Math.ceil((hi + 0.05) * 10) / 10]).range([H - m.b, m.t]);
+    const yn = d3.scaleLinear().domain([0, d3.max(rows, (d) => d.n)]).range([H - m.b, H - m.b - 70]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H)
+      .attr('role', 'img').attr('aria-label', 'Average rating per day in 01-12-2026 to 18-12-2026 with daily review counts');
+    svg.append('g').selectAll('line').data(y.ticks(4)).join('line')
+      .attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('g').selectAll('text').data(y.ticks(4)).join('text')
+      .attr('x', m.l - 6).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text((d) => d.toFixed(1));
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (d) => x(d.day)).attr('width', x.bandwidth()).attr('y', (d) => yn(d.n)).attr('height', (d) => H - m.b - yn(d.n))
+      .style('fill', '#dfe2e8');
+    const step = Math.max(1, Math.ceil(rows.length / (W < 480 ? 5 : 10)));
+    svg.append('g').selectAll('text').data(rows.filter((d, i) => i % step === 0)).join('text')
+      .attr('x', (d) => x(d.day) + x.bandwidth() / 2).attr('y', H - 8).attr('text-anchor', 'middle').text((d) => d.date.slice(0, 5));
+    const cx = (d) => x(d.day) + x.bandwidth() / 2;
+    svg.append('path').datum(rows).attr('d', d3.line().x(cx).y((d) => y(d.avg)))
+      .style('fill', 'none').style('stroke', 'var(--red)').style('stroke-width', 2.5);
+    const worst = rows.reduce((a, b) => (b.avg < a.avg ? b : a));
+    svg.append('g').selectAll('circle').data(rows).join('circle')
+      .attr('cx', cx).attr('cy', (d) => y(d.avg)).attr('r', (d) => (d === worst ? 5 : 3))
+      .style('fill', (d) => (d === worst ? 'var(--red)' : '#fff')).style('stroke', 'var(--red)').style('stroke-width', 2);
+    const wl = svg.append('text').attr('x', cx(worst)).attr('y', y(worst.avg) + 18)
+      .attr('text-anchor', cx(worst) > W - 90 ? 'end' : cx(worst) < 90 ? 'start' : 'middle')
+      .style('fill', 'var(--ink)').style('font-weight', 600).text('Lowest: ' + worst.date.slice(0, 5) + ', ' + worst.avg.toFixed(2));
+    const tip = document.createElement('div'); tip.className = 'tip'; tip.hidden = true; el.append(tip);
+    svg.append('g').selectAll('rect').data(rows).join('rect')
+      .attr('x', (d) => x(d.day) - x.step() * x.paddingInner() / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b)
+      .style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, d) => {
+        tip.replaceChildren();
+        for (const line of [d.date, 'Avg rating ' + d.avg.toFixed(2), nf(d.n) + ' reviews', d.one.toFixed(1) + '% 1 star']) {
+          const s = document.createElement('div'); s.textContent = line; tip.append(s);
+        }
+        tip.hidden = false;
+        const px = cx(d) / W * el.clientWidth;
+        tip.style.left = Math.min(Math.max(px - 60, 0), el.clientWidth - 140) + 'px';
+        tip.style.top = (y(d.avg) - 90) + 'px';
+      })
+      .on('pointerleave', () => { tip.hidden = true; });
+  });
+}
+</script>

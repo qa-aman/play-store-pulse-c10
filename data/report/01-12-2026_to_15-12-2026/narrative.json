@@ -1,0 +1,7 @@
+{"headline": "Support is still the top complaint",
+ "version_note": "Version 20.0.5 rates 3.85, below the 4.03 to 4.09 of the other versions, so check what shipped in it.",
+ "asks": [
+  {"title": "Give users a path to a human", "body": "Support comes up in 32.0% of 1 and 2 star reviews. Add a human escalation after the bot fails, starting with undelivered and missing-item orders."},
+  {"title": "Stop batching that makes food late", "body": "Late delivery is the second biggest issue at 16.5%. Review order batching in busy hours and how the delivery time shown at checkout is set."},
+  {"title": "Refund to source, not apologies", "body": "Refund complaints are 14.9% of negative reviews. Test full refunds to the original payment method when items are missing or undelivered."}
+ ]}

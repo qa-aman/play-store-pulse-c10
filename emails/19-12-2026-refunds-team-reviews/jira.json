@@ -1,0 +1,10 @@
+{
+ "summary": "Play Store reviews: refunds refused, partial or as coupons (14.9% of negative reviews)",
+ "description": "h3. Problem\nUsers read refused, partial or coupon refunds as unfair, even when they share proof.\n\nh3. Data\n* Refunds refused, partial or given as coupons: 14.9% of 1 and 2 star reviews with text (180 reviews), 15.2% in the 15 days before\n* Related: Missing, wrong or incomplete items: 7.9% of 1 and 2 star reviews with text (96 reviews), 8.4% in the 15 days before\n* Related: Payment deducted or failed: 7.8% of 1 and 2 star reviews with text (95 reviews), 7.4% in the 15 days before\n\nh3. What users say\n{quote}Last week I ordered from a chineese restaurant, some of the items in the order were not delivered. Inspite of writing a mail and giving photo proofs no refunds were issued. Instead I got apologies. They are literally thiefs. BE AWARE!!{quote}\n\nh3. Ask\nShare how refunds for missing or undelivered items are decided today: when a full refund is given, when it is partial, and when it becomes a coupon.\n\nh3. Idea to test (open for discussion)\nFull refund to the original payment method for missing and undelivered items.\n\nh3. Done when\n* Current refund rules shared with the PM\n* Decision on whether the full refund test is worth running\n\nSource: Google Play reviews of the Zomato Android app, India listing, English, 01-12-2026 to 15-12-2026, compared with 16-11-2026 to 30-11-2026.\nFull report: https://claude.ai/artifact/5tkU61z69WQpDdm4DSiAm2",
+ "issuetype": "Task",
+ "labels": [
+  "play-store-pulse"
+ ],
+ "key": "KAN-7",
+ "url": "https://shipwithai-lab-team.atlassian.net/browse/KAN-7"
+}

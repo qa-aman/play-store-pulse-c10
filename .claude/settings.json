@@ -1,0 +1,22 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/no-send-guard.py\""
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "mcp__4ff7e8ab-8ac5-4420-8e14-97f63a93729c__send_message",
+      "mcp__4ff7e8ab-8ac5-4420-8e14-97f63a93729c__reply",
+      "mcp__4ff7e8ab-8ac5-4420-8e14-97f63a93729c__forward"
+    ]
+  }
+}

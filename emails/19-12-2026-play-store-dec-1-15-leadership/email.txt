@@ -1,0 +1,18 @@
+Subject: Play Store 01-12 to 15-12-2026: support still the top complaint
+
+Hi all,
+
+Support is still the top reason users give Zomato 1 and 2 stars on the Play Store. It came up in 32.0% of those reviews with text from 01-12-2026 to 15-12-2026.
+
+Why it matters: the rating slipped to 3.99, down 0.02 on the previous 15 days, and support complaints have barely moved.
+
+Key points:
+1. Reviews: 8,161, with 18.3% at 1 star, up 0.4 points
+2. Next biggest complaints: late delivery at 16.5% and refunds at 14.9%
+3. App version 20.0.5 rates 3.85, below the 4.03 to 4.09 of the other versions
+4. We replied to 28.9% of reviews
+
+Go deeper: the full report (https://claude.ai/artifact/5tkU61z69WQpDdm4DSiAm2) has the daily trend, user quotes and three proposed next steps.
+
+Best,
+Aman

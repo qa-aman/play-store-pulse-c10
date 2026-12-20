@@ -2,7 +2,7 @@
  "miro_frame": "3458764693930379514",
  "files": {
   "~/.claude/scheduled-tasks/play-store-pulse-monthly/SKILL.md": "0a2e3bc83824d4e1",
-  ".claude/agent-memory/report-auditor/MEMORY.md": "018fb8aa32ec1a9f",
+  ".claude/agent-memory/report-auditor/MEMORY.md": "a38546cf8ef0c4b2",
   ".claude/agent-memory/zomato-pm/MEMORY.md": "540b6706eec79ef4",
   ".claude/agents/report-auditor.md": "94ec7f46c9158379",
   ".claude/agents/zomato-pm.md": "8c4e27d4e65302b8",
@@ -30,7 +30,7 @@
   ".claude/skills/draft-email/scripts/save_draft.py": "aab6b8bdae04df32",
   ".claude/skills/play-store-pulse/SKILL.md": "6ae699a5c08f3728",
   ".claude/skills/play-store-pulse/assets/dashboard.html": "20cd26a3b35c54cb",
-  "CLAUDE.md": "7528f671cc4b80e6",
+  "CLAUDE.md": "3d27f4f5fddf7fa7",
   "config/calendar.json": "e33058c5bd129393",
   "config/email.example.json": "c64b341e35d8f15a",
   "scripts/arch_check.py": "8d985835f3aa8360",
@@ -43,5 +43,5 @@
   "scripts/periods.py": "d645e653c9183a6c",
   "scripts/render_page.py": "6b3aa9bcf5a20fa2"
  },
- "synced": "20-12-2026 14:52"
+ "synced": "20-12-2026 15:14"
 }

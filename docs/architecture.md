@@ -23,6 +23,7 @@ Last updated: 20-12-2026
 | play-store-pulse | Skill, 10 steps | Period, fetch, build, narrative, render, dashboard, check, log, leadership email, hand-over | `.claude/skills/play-store-pulse/` |
 | draft-email | Skill, 8 steps | Audience and goal frameworks, email.json, checks, evidence, Gmail draft, learn from edits | `.claude/skills/draft-email/` |
 | Report scripts | Python | Fetch reviews (no user names; `--app zomato` default or `--app swiggy` for the competitor comparison), build the 6 JSON files with masked quotes (no emails, numbers or ids), render the dashboard page | `scripts/fetch_reviews.py`, `build_report_data.py`, `render_page.py`, `periods.py` |
+| Competitor workflow | Workflow script | numbers agent (fetch if missing, run compare.py) -> 3 analysts -> 3 blind checkers (pipeline) -> writer on checked claims only (wrong number or winner = dropped, unproven why = removed) -> report-auditor, one fix round; writes `data/compare/<label>/report.md`, sends nothing | `.claude/workflows/swiggy-compare.js` |
 | Competitor comparison | Python | Zomato vs Swiggy for one period: food delivery only, same themes (brand words neutral), gap in points with 95% interval, winner only when the z-test passes with enough data, one masked quote per app per theme | `scripts/compare.py` |
 | Email scripts | Python | Check, build evidence, save the Gmail draft | `check_email.py`, `evidence.py`, `save_draft.py` |
 | Jira scripts | Python | Create a ticket, add a comment. Review text is escaped and treated as data. Each needs your yes | `scripts/create_jira.py`, `scripts/comment_jira.py` |
@@ -42,7 +43,7 @@ Last updated: 20-12-2026
 |---|---|
 | `data/raw/` | Reviews CSV per period (not committed): `reviews_<label>.csv` for Zomato, `swiggy_reviews_<label>.csv` for Swiggy |
 | `data/report/<label>/` | 6 JSON files, narrative, page, dashboard documents |
-| `data/compare/<label>/` | Zomato vs Swiggy: segments, kpis, complaints, praise JSON |
+| `data/compare/<label>/` | Zomato vs Swiggy: segments, kpis, complaints, praise JSON, and `report.md` from the workflow |
 | `emails/<folder>/` | email.json, email.txt, evidence.md, Gmail draft id, Jira files |
 | `config/` | email.json (Gmail account, not committed), calendar.json (quiet weeks, only Aman edits) |
 | `.env` | Jira credentials, never printed or committed |

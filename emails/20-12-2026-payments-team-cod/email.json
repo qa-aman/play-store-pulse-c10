@@ -1,0 +1,28 @@
+{
+ "audience": "team",
+ "goal": "request",
+ "frameworks": [
+  "BLUF",
+  "Writing for Busy Readers",
+  "Make responding easy"
+ ],
+ "to": [],
+ "cc": [],
+ "subject": "Cash on delivery drives our payment gap vs Swiggy: data by 05-01-2027",
+ "ask": "Could you share how many customers had cash on delivery switched off from 01-10-2026 to 18-12-2026, and how many orders they placed, by 05-01-2027?",
+ "body": "Hi team,\n\nCould you share how many customers had cash on delivery switched off from 01-10-2026 to 18-12-2026, and how many orders they placed, by 05-01-2027? If easy, also add the main reasons for the block and who owns that rule. It turns a review signal into a count of customers and orders, so we know how big this is.\n\nOn the Play Store, Zomato gets more payment complaints than Swiggy, and cash on delivery is most of the gap:\n\n1. Payment complaints were 7.8%, 7.3% and 7.6% of our 1 and 2 star food delivery reviews in October, November and 1 to 18 December, against 4.6%, 4.7% and 5.2% for Swiggy.\n2. Mentions of cash on delivery alone were 4.0%, 3.6% and 4.1%, against 1.4%, 1.4% and 1.5% for Swiggy.\n3. Of the cash on delivery reviews that give a reason, the most common is that it is not available (1.6%, 1.8% and 1.8% of our reviews).\n4. A small number of reviews (about 10 across the 3 periods) say it switched off after a cancelled order, and some say they never cancelled.\n5. UPI, card and debited money complaints show no clear gap.\n\nNothing is decided yet. Your numbers will tell us whether to explain the block in the app, change the rule after a cancel, or leave it as it is. A rough count is enough for a first look.\n\nBest,\nAman",
+ "sources": [
+  "data/compare/payment-split-10-2026_to_18-12-2026.md",
+  "data/compare/trend-10-2026_to_18-12-2026.md"
+ ],
+ "numbers_ok": [
+  "01-10-2026 and 18-12-2026: start and end of the 3 periods compared",
+  "05-01-2027: first working week after the year-end quiet period, same deadline as the other team emails",
+  "1 and 2 star, 1 to 18 December: period and rating definitions",
+  "about 10 reviews: report-auditor raw count on 20-12-2026, e.g. review ids f44838bb, e4c937ba, e424df6a (Oct-Nov), 0b9c2f75, bfbd48cc (Dec)",
+  "3 periods: October, November, 1-18 December"
+ ],
+ "themes": [
+  "payment"
+ ]
+}

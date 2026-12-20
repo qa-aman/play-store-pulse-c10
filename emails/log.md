@@ -13,3 +13,4 @@
 | 20-12-2026 | team | request | Support still tops 1 and 2 star reviews at 31.3%: your top 3 blockers | r7926724857803479009 | none yet, v2: fixed 05-01-2027 deadline, own-theme quote, auditor PASS, Jira comment posted |
 | 20-12-2026 | team | request | Late delivery in 16.9% of 1 and 2 star reviews: batching data | r4657023167359236712 | none yet, v2: fixed 05-01-2027 deadline, own-theme quote, auditor PASS, Jira comment posted |
 | 20-12-2026 | team | request | Refunds in 14.4% of 1 and 2 star reviews: how decisions are made | r-5421478998371077775 | none yet, v2: fixed 05-01-2027 deadline, own-theme quote, auditor PASS, Jira comment posted |
+| 20-12-2026 | team | request | Cash on delivery drives our payment gap vs Swiggy: data by 05-01-2027 | r-5789355667531976011 | none yet, auditor round 1 fixes applied (customers not orders, reason floor, cancel count, KAN-7 removed) |

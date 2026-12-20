@@ -1,0 +1,18 @@
+Subject: Cash on delivery drives our payment gap vs Swiggy: data by 05-01-2027
+
+Hi team,
+
+Could you share how many customers had cash on delivery switched off from 01-10-2026 to 18-12-2026, and how many orders they placed, by 05-01-2027? If easy, also add the main reasons for the block and who owns that rule. It turns a review signal into a count of customers and orders, so we know how big this is.
+
+On the Play Store, Zomato gets more payment complaints than Swiggy, and cash on delivery is most of the gap:
+
+1. Payment complaints were 7.8%, 7.3% and 7.6% of our 1 and 2 star food delivery reviews in October, November and 1 to 18 December, against 4.6%, 4.7% and 5.2% for Swiggy.
+2. Mentions of cash on delivery alone were 4.0%, 3.6% and 4.1%, against 1.4%, 1.4% and 1.5% for Swiggy.
+3. Of the cash on delivery reviews that give a reason, the most common is that it is not available (1.6%, 1.8% and 1.8% of our reviews).
+4. A small number of reviews (about 10 across the 3 periods) say it switched off after a cancelled order, and some say they never cancelled.
+5. UPI, card and debited money complaints show no clear gap.
+
+Nothing is decided yet. Your numbers will tell us whether to explain the block in the app, change the rule after a cancel, or leave it as it is. A rough count is enough for a first look.
+
+Best,
+Aman

@@ -57,9 +57,9 @@ Write `emails/<DD-MM-YYYY>-<slug>/email.json`:
 
 It fails on: subject over 70 characters, body over the audience's word limit, the ask not in the first 2 sentences after the greeting, a second question mark that asks something else, contractions, em or en dashes, semicolons, ISO or US dates, a missing sign-off, numbers not found in any source, and anything `slop_check.py` flags. Fix `email.json` and rerun until it passes. It also writes `email.txt`.
 
-## 6. Show Aman the exact text
+## 6. Review happens in Gmail, not in chat
 
-Show the subject, the recipients and the full body, plus one line naming the frameworks used. For `customer`, `sell` or `external` emails, also list each fact about the recipient with the source line it came from, and say plainly if anything is a guess. Wait for his yes or edits.
+Once the checker passes, go straight to step 7. Do not paste the body into the chat and do not wait for a yes: Aman reviews, edits and sends the draft in Gmail himself (his rule, 20-12-2026). Questions you could not settle (recipient, deadline, the ask) go in the hand-over, not in the email as guesses. For `customer`, `sell` or `external` emails, the hand-over also lists each fact about the recipient with the source line it came from, and says plainly if anything is a guess.
 
 ## 7. Save the Gmail draft
 
@@ -68,6 +68,10 @@ Show the subject, the recipients and the full body, plus one line naming the fra
 ```
 
 It checks Composio is on `aman_workspace` and that the connection in `config/email.json` really is that mailbox, then creates the draft and writes `gmail_draft.json`. It refuses if a draft already exists for this folder, unless `--update` is passed, which rewrites that same draft (use it when Aman asks for a change to a saved draft, and ask first if he may have added recipients in Gmail, since the update resets them to `to` and `cc`). Never call a send tool. Aman sends it himself.
+
+Once a draft is in Gmail, treat it as his: `--update` would wipe any edits he made there. Only use it when he asks for that exact draft to be rewritten. For a newer version of an email, save a new draft in a new folder and name the older draft in the hand-over.
+
+Hand over in at most 5 lines: the Gmail draft link, the subject, To and CC (or "To is empty"), the open questions, and an older draft it replaces if any. Never the body.
 
 Sending is blocked in this project, even if Aman asks: the hook `.claude/hooks/no-send-guard.py` and deny rules in `.claude/settings.json` stop every send, reply and forward call, Gmail in the browser, and edits to the guard itself. If he asks to send, do not look for a way around it: say the draft is ready in Gmail and that he sends it himself.
 

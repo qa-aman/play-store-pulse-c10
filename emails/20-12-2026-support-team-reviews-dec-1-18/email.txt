@@ -1,0 +1,18 @@
+Subject: Support still tops 1 and 2 star reviews at 31.3%: your top 3 blockers
+
+Hi team,
+
+Could your team share the top 3 reasons users do not get a resolution from support today, by the end of next week? With reviews up to 18-12-2026, customer support is still the biggest issue in 1 and 2 star Play Store reviews with text, at 31.3%.
+
+Why it matters: that is 431 reviews from 01-12-2026 to 18-12-2026. The share was 32.0% in the previous 18 days, so the problem is steady and is not easing on its own. Late delivery, the next issue, is at 16.9%. One user put it simply: "they are not providing proper resolution at all."
+
+What I feel could help is a human escalation once the bot cannot solve the issue, starting with undelivered and missing-item orders. Your team knows the real blockers far better than the reviews do, so a short list of 3 is enough and I will take it from there.
+
+The details, user quotes and what done looks like are in Jira: KAN-5 (https://shipwithai-lab-team.atlassian.net/browse/KAN-5)
+
+The full Play Store report (https://claude.ai/artifact/YDQtwVdjoFgKKK1v18Ws9o) has the daily trend and the rest of the data.
+
+Any doubt in this, just ask.
+
+Best,
+Aman

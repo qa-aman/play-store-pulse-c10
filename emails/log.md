@@ -7,3 +7,4 @@
 | 19-12-2026 | stakeholder | request | Version 20.0.5 rates 3.85: what changed in that release? | r2997236994249061618 | none, saved as drafted |
 | 19-12-2026 | leadership | inform | Play Store 01-12 to 18-12-2026: support still the top complaint | r8616775175366806986 | none, saved as drafted |
 | 19-12-2026 | leadership | inform | Play Store November 2026: support still the top complaint | r4885103442507101032 | none, saved as drafted (scheduled run) |
+| 20-12-2026 | team | request | Support still tops 1 and 2 star reviews at 31.3%: your top 3 blockers | r6641898158427199546 | none yet, newer version of the 19-12-2026 support draft |

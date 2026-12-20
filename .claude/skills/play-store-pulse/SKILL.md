@@ -106,7 +106,7 @@ Run `check_email.py` until it passes, then save the draft with `save_draft.py` (
 
 ## 10. Hand over
 
-Tell the user in a few short lines: the dashboard link, the headline, the rating and its change, the top 3 complaints with their share, that the 3 asks are proposals to edit before sending, and that the page is private until shared from its Share menu, after which anyone who opens it can read the attached data files. Then the Gmail draft link and the full email text, and remind them the To field is empty and the report must be shared with the recipients before they send.
+Tell the user in a few short lines: the dashboard link, the headline, the rating and its change, the top 3 complaints with their share, that the 3 asks are proposals to edit before sending, and that the page is private until shared from its Share menu, after which anyone who opens it can read the attached data files. Then the Gmail draft link and its subject (never the body: Aman reviews it in Gmail), and remind them the To field is empty and the report must be shared with the recipients before they send.
 
 ## Notes
 

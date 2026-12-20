@@ -9,3 +9,5 @@ One line per rule, under the audience or goal it applies to. Newest first. These
 ## By audience
 
 ## By goal
+
+- Do not paste the email in chat or wait for a yes: save the Gmail draft once the checker passes. Aman reviews and edits in Gmail (20-12-2026).
